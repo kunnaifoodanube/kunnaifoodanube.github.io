@@ -1,0 +1,19 @@
+{
+  "name": "มหาลัยแมวดำ: เกมคุมสอบ",
+  "short_name": "มหาลัยแมวดำ",
+  "description": "เรียงสมุดคำตอบตามเลขที่นั่ง แพ็กซองส่งกรรมการ เกมคุมสอบเพลินๆ ปิดเวลาได้",
+  "lang": "th",
+  "id": "/black-cat-uni/",
+  "start_url": "/black-cat-uni/",
+  "scope": "/black-cat-uni/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#22443a",
+  "theme_color": "#22443a",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
