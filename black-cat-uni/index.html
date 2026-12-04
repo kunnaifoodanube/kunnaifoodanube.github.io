@@ -2,7 +2,7 @@
 <html lang="th">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>มหาลัยแมวดำ</title>
+<title>Blackcat Uni · มหาลัยแมวดำ</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -354,6 +354,24 @@ body.shake #app{animation:shake2 .45s}@keyframes shake2{10%,50%,90%{transform:tr
 .rtip{text-align:center;font-size:13px;opacity:.8;margin:0!important}
 .flow{display:flex;justify-content:space-between;gap:4px;margin:10px 0;text-align:center;font-size:12px;line-height:1.2}.flow b{display:block;font-size:24px}
 .ptl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0;font:600 14px Mitr,sans-serif}.ptl span{background:#efe9da;border-radius:10px;padding:2px 8px}.ptl .m{color:var(--red)}
+
+.brand{font:700 30px/1.05 Mitr,sans-serif;text-align:center;margin:4px 0 0!important;letter-spacing:.01em}
+.brand2{text-align:center;margin:0 0 12px!important;font:600 16px Mitr,sans-serif;opacity:.75}
+@media(max-width:360px){.whint{font-size:13px;line-height:1.25}.wbar .wc{width:56px}}
+.logo{text-align:center}.logoimg{display:block;width:100%;max-width:320px;margin:0 auto 4px}
+.bigbtn{display:block;width:100%;min-height:58px;font-size:19px;margin-top:6px}
+.stgh{text-align:center;font:600 14px Mitr,sans-serif;margin:14px 0 6px!important;opacity:.8}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stg button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:74px;padding:6px 2px;background:#fff;color:var(--ink);border:2px solid var(--green);font:600 12px Sarabun,sans-serif;border-radius:12px}
+.stg button b{font-size:28px;line-height:1.1}
+.opts{margin-top:12px;font-size:14px}.opts summary{cursor:pointer;text-align:center;font-weight:600;opacity:.8;min-height:36px;line-height:36px}
+
+.board{display:flex;flex-direction:column;align-items:center;gap:2px;background:#1f3b31;color:#f4f1e6;border:3px solid #6b4a2b;border-radius:6px;padding:4px 8px;font:600 13px Sarabun,sans-serif;line-height:1.3;margin:0 auto;max-width:100%}
+.board span{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.board .tag2{font-size:11px;padding:0 6px}
+.roomw.tr .board{writing-mode:horizontal-tb;transform:none}
+.kitrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.sname{font:600 16px Mitr,sans-serif;flex-basis:100%;order:0;margin:2px 0}
+.kitrow .tag2{order:-1}
+.envsub{display:grid;gap:4px;margin:-2px 0 8px;font:600 15px Mitr,sans-serif;text-align:center}
 </style>
 
 <div id="app">
@@ -378,8 +396,32 @@ body.shake #app{animation:shake2 .45s}@keyframes shake2{10%,50%,90%{transform:tr
 {
 const FIRST=['ส้มจี๊ด','มะลิ','ถุงเงิน','ขาวมณี','ข้าวตู','ทองแดง','ลูกชิ้น','ไข่ตุ๋น','เมฆขาว','มอมแมม','ชาไทย','โกโก้','ปุยฝ้าย','ขนมปัง','ทูน่า','ซาลาเปา','ส้มโอ','ลายสลิด','เต้าหู้','ถั่วแดง'];
 const LAST=['ขนฟู','หนวดยาว','หางงอ','นอนทั้งวัน','ชอบกล่อง','ข่วนโซฟา','กินเก่ง','ตีนขาว','หูตั้ง','ปลาทูนึ่ง','เลียขน','ตื่นตีสี่','ไม่ชอบอาบน้ำ'];
-const SAY=['ข้อ 4 หนูวาดปลาทูแทน','รอบนี้เขียนชื่อแล้ว เมี้ยว','ลายตีนผมอ่านยากกว่าข้อสอบ','ตอบว่าแล้วแต่อารมณ์','ปากกากลิ้งตกโต๊ะตั้งแต่ข้อ 2','ส่งพร้อมขนติดเต็มเล่ม','ข้อ 5 ตอบว่า เมี้ยว','เมื่อกี้หลับไปสิบนาที','แอร์เย็น ขดตัวเลยค่ะ','เขียนเต็มเล่มเลย','ไปกินปลาทูละครับ','วาดรอยตีนไว้ท้ายเล่ม'];
-const SUBJ=[['มว101','เหมียววิทยาเบื้องต้น'],['ปท117','สถิติการขโมยปลาทู'],['มว310','ปรัชญาการนอนกลางวัน'],['ปท112','ฟิสิกส์การปัดแก้วตกโต๊ะ'],['มว250','ภาษามนุษย์ประยุกต์'],['ปท204','กล่องกระดาษศึกษา']];
+const bagM=new Map(),lastM=new Map();
+function pk(a){let b=bagM.get(a);if(!b||!b.length){b=shuffle(a);if(b.length>1&&b[b.length-1]===lastM.get(a))b.unshift(b.pop());bagM.set(a,b)}const x=b.pop();lastM.set(a,x);return x}
+const RX={
+ inF:['ขอบคุณค่า อาจารย์ใจดีที่สุดในจักรวาล ✨','วันนี้ลุคเรียบร้อยตัวแม่ค่ะ 💅','ผ่านฉลุย ปังมากก','เข้าห้องแบบมงลง 👑','ใจฟูเลยค่ะ ขอบคุณน้า','เป๊ะทุกจุด จึ้งมากค่ะ','รีดเสื้อตั้งแต่ตีห้า คุ้มค่า 🥹','สาธุ ขอให้ข้อสอบง่าย 🙏'],
+ inM:['ขอบคุณคร้าบ งานดีย์','ผ่านแล้ว ใจชื้นเลยครับ','เท่ไหมครับอาจารย์ 😎','วันนี้ฟิตเต็มร้อยครับ','ผูกเนคไทเป็นแล้วครับ ดูคลิปมา','สาธุ ขอให้ออกข้อที่อ่าน 🙏','โอเคครับ ลุยยย','เรียบร้อยแบบไม่ไหวจะเคลียร์ครับ'],
+ fixed:['อาจารย์ช่วยชีวิตไว้ 🥹','เกือบไปแล้ว ขอบคุณน้าา','ฮีลใจมากครับ','ใจบางเลยค่ะ ขอบคุณค่ะ','เซฟชีวิตผมไว้ครับ','ไม่ลืมบุญคุณค่ะ 🙏'],
+ sent:['โอเคค่ะ ไปแก้แป๊บ เขินเลย 🫣','ยอมรับครับ พลาดเอง','เดี๋ยวมาใหม่นะ ✌️','ช็อตฟีลนิดนึงครับ','แงง ลืมจริงๆ ค่ะ','รอแป๊บครับ วิ่งแปปเดียว 🏃','บทเรียนชีวิตค่ะ 😮‍💨','ไม่เป็นไรค่ะ ถือว่าคาร์ดิโอ'],
+ queue:['คิวยาวแล้วน้าา 😩','ขาเริ่มชาแล้วค่ะ','ข้างหน้าทำอะไรกันอยู่ครับ 👀','จะสอบแล้วนะคะ ใจเต้นแรง','รอนานจนอ่านหนังสือจบเล่มแล้ว'],
+ deal:['ได้ข้อสอบแล้ว ใจเต้นตึกตัก 💓','กลิ่นหมึกใหม่ หอมมากค่ะ','ข้อสอบหนาจัง ช็อตฟีล 😮‍💨','ขอบคุณครับ ขอให้ออกที่อ่าน 🙏','โอ้โห สิบหน้า ไหวไหมเนี่ย','สู้ค่ะ ตัวเอง!','เปิดหน้าแรกก็งงแล้วครับ 😵','วิชานี้ลอกไปก็ไม่ได้อะไรนะ 🤔'],
+ caught:['แงง ขอโทษค่ะ จะไม่ทำอีกแล้ว 😭','โดนจับได้ ชีวิตพังแล้ว','ผมแค่ส่งมีมให้เพื่อนครับ!','ตาไวเกินต้านอะอาจารย์','อาจารย์มีตาข้างหลังเหรอคะ 😱','โพยนี้เป็นสูตรขนมค่ะ จริงๆ นะ','ยอมแล้วครับ 🥺','วิชาแบบนี้ ลอกไปก็งงเหมือนเดิมค่ะ 😵‍💫','เพื่อนแค่ถามว่าข้อ 2 ตอบเมี้ยวไหมครับ'],
+ wc:['ขอบคุณครับ ด่วนมากก 🏃','อาจารย์ใจดีที่สุด ไปละค่ะ!','วิ่งแปปเดียวครับ ไม่ได้ไปเปิดโพย','รอดแล้ว ขอบคุณค่า 🥹','ขอบคุณครับ เกือบไม่ไหว'],
+ back:['กลับมาแล้วค่ะ สดชื่น ✨','โล่งมากครับ ลุยต่อ','ขอบคุณที่จำโต๊ะได้ค่ะ 🥹','ตัวเบาเลยครับ','กลับมาเฉิดฉายค่ะ 💫'],
+ pen:['ขอบคุณค่ะอาจารย์ 😺','ปากกาอาจารย์เขียนลื่นมากค่ะ','สัญญาว่าจะคืนครับ (มั้ง) 😅','ชีวิตกลับมามีสีสัน ✏️','ขอบคุณครับ หมึกหมดตั้งแต่ข้อ 1'],
+ penNo:['ไม่มีปากกาเขียนเลย… 😿','ใช้เล็บเขียนก็ได้ค่ะ 🥲','นั่งดูข้อสอบเฉยๆ ละกันครับ'],
+ wcNo:['อั้นไม่ไหวแล้ววว 😖','ทรมานมากครับอาจารย์','ใจหายใจคว่ำเลยค่ะ'],
+ note:['ข้อ 1–10 ตอบ “เมี้ยว” ทุกข้อ','ข้อ 3 วาดปลาทูไป ได้คะแนนแน่','ถ้าไม่รู้ ให้นอนทับข้อสอบ','คำตอบคือ… กล่อง','เย็นนี้ไปกินปลาทูกันไหม 🐟','ข้อ 5 ตอบ: ตอนเจ้าของมอง','ตอบ ค ทุกข้อ (ค = แค่นอน)','ช่วยด้วย ข้อนี้ถามว่าหางอยู่ไหน','สูตร: กล่อง + แมว = ความสุข','อย่าลืมเมินเจ้าของตอนโดนเรียก','ข้อ 7: ปัดได้ ปัดเลย','วาดรูปเลเซอร์แดงไว้ ตอบได้ทุกข้อ'],
+ wrongSeat:['ไม่ใช่ที่ผมครับ 😅','นั่นโต๊ะเพื่อนค่ะอาจารย์','ผมนั่งตรงนั้นเหรอ? ไม่นะ'],
+};
+const SAY=['ข้อ 4 หนูวาดปลาทูแทน','รอบนี้เขียนชื่อแล้ว เมี้ยว','ลายตีนผมอ่านยากกว่าข้อสอบ','ตอบว่าแล้วแต่อารมณ์','ปากกากลิ้งตกโต๊ะตั้งแต่ข้อ 2','ส่งพร้อมขนติดเต็มเล่ม','ข้อ 5 ตอบว่า เมี้ยว','เมื่อกี้หลับไปสิบนาที','แอร์เย็น ขดตัวเลยค่ะ','เขียนเต็มเล่มเลย','ไปกินปลาทูละครับ','วาดรอยตีนไว้ท้ายเล่ม','ข้อสุดท้ายตอบตามดวงค่ะ 🔮','เขียนเต็มเล่ม มือหงิกแล้ว','ส่งแล้วนะคะ ปล่อยวาง ✌️','ไม่รู้ถูกไหม แต่มั่นใจครับ 😎','ลายมือสวยสุดในชีวิตค่ะ','ข้อ 3 ใส่สติกเกอร์แทนคำตอบ','ขอให้อาจารย์ตรวจแบบใจดีนะคะ 🙏','สอบเสร็จ ไปนอนกลางวันต่อ 😴','อ่านมาแต่ไม่ออก ช็อตฟีล'];
+const SUBJ=[['มว101','เหมียววิทยาเบื้องต้น'],['มว102','การนอนบนคีย์บอร์ดเบื้องต้น'],['มว214','การร้องเมี้ยวตอนตีสาม'],['มว230','การจ้องกำแพงเปล่าเชิงลึก'],['มว315','การทำเป็นไม่ได้ยินชื่อตัวเอง'],
+ ['ปท117','สถิติการขโมยปลาทู'],['ปท205','เศรษฐศาสตร์อาหารเม็ด'],['ปท220','การขอข้าวทั้งที่เพิ่งกิน'],['ปท342','การตลาดแบบทำตาแป๋ว'],
+ ['นอ110','ปรัชญาการนอนกลางวัน'],['นอ221','การหาที่นอนที่ไม่ควรนอน'],['นอ240','การนอน 16 ชั่วโมงอย่างมีคุณภาพ'],['นอ330','การนอนทับผ้าที่เพิ่งพับ'],
+ ['ปด101','ปรัชญาการปัดแก้วตกโต๊ะ'],['ปด210','ฟิสิกส์ของสิ่งของบนขอบโต๊ะ'],['ปด305','กลศาสตร์การผลักปากกาทีละนิด'],
+ ['กล120','กล่องกระดาษศึกษา'],['กล233','วิศวกรรมการมุดถุง'],['กล250','การยัดตัวใหญ่ลงกล่องเล็ก'],['กล318','สถาปัตยกรรมบ้านแมวที่แมวไม่ใช้'],
+ ['ขน101','การทิ้งขนบนเสื้อสีดำ'],['ขน240','ภาษามนุษย์ประยุกต์ (ฟังแต่ไม่ทำ)'],['ขน315','จิตวิทยาการเมินเจ้าของ'],['ขน320','การเลียตัวต่อหน้าแขก'],
+ ['ลข110','การล่าจุดเลเซอร์ที่จับไม่ได้'],['ลข205','การซุ่มโจมตีขาคนเดินผ่าน'],['ลข240','การจับแมลงวันในอากาศ (ภาคทฤษฎี)'],['ลข330','การวิ่งพล่านตอนเที่ยงคืนโดยไม่มีเหตุผล']];
 const FUR=[{n:'orange',c:'#f0a04b',e:'#d27a26',st:'#d27a26'},{n:'gray',c:'#a7adb5',e:'#7d848d',st:'#7d848d'},{n:'white',c:'#f7f3ea',e:'#e3d9c6'},{n:'siamese',c:'#ead2a6',e:'#5a4636',mask:1},{n:'calico',c:'#f7f3ea',e:'#d9822b',cal:1},{n:'brown',c:'#7a6a5c',e:'#4f4339',st:'#4f4339'},{n:'black',c:'#2e2b33',e:'#4a4552'}];
 /* ART: swap any drawing for an image. Keys and canvas sizes are listed in art/README-art.md.
    window.CAT_ART can be set by art/art-map.js (made by art/prep_art.py) before this script. */
@@ -444,7 +486,7 @@ function setup(){
   S.door=shuffle(queue).slice(0,Math.min(16,queue.length)).map(q=>{const sex=rnd()<.5?'f':'m',f=[];
     if(rnd()<.7){const pool=['shoe','bottom','tuck','id',sex==='f'?'pin':'tie',sex==='f'?'pin':'tie'];const n=rnd()<.7?1:2;while(f.length<n){const x=pick(pool);if(!f.includes(x))f.push(x)}}
     return{seat:q.seat,name:q.name,sex,faults:f,fixed:[]}});
-  S.doorN=S.door.length;
+  S.doorN=S.door.length;S.door0=JSON.parse(JSON.stringify(S.door));S.queue0=JSON.parse(JSON.stringify(S.queue));S.leftAt=S.limit;S.el=0;
 }
 const code=k=>S.sub[k].code;
 const regCount=k=>S.seats.filter(x=>S.setOf(x)===k).length;
@@ -452,8 +494,9 @@ function rowsText(){return S.sets.map(k=>`${code(k)} ${regCount(k)} คน`).joi
 function slotIcons(c,k,light){const h=S.ck[c]||new Set(),done=light||S.cols.has(c);
   return qIcon(k).replace('class="pi','class="pi'+(done||h.has('ข')?' in':''))+S.sub[k].kit.map(x=>kitIcons([x]).replace('class="pi','class="pi'+(done||h.has(x)?' in':''))).join('')}
 const land=()=>innerWidth>innerHeight,TR=()=>land()&&S.nr>S.nc;
+const board=()=>`<div class="board">${S.sets.map(k=>`<span><b class="tag2 ${k}">${code(k)}</b> ${esc(S.sub[k].name)}</span>`).join('')}</div>`;
 function mapHTML(light){
-  return `<div class="roomw${TR()&&!light?' tr':''}"><div class="front${light?' lt':''}">หน้าห้อง</div><div class="map${light?' light':''}" style="grid-template-columns:repeat(${S.nc},minmax(0,1fr))">${S.rows.map(c=>{const k=S.ab?(c%2?'A':'B'):'A';
+  return `<div class="roomw${TR()&&!light?' tr':''}"><div class="front${light?' lt':''}">${board()}</div><div class="map${light?' light':''}" style="grid-template-columns:repeat(${S.nc},minmax(0,1fr))">${S.rows.map(c=>{const k=S.ab?(c%2?'A':'B'):'A';
     return `<div class="mcol${!light&&S.phase==='hand'&&!S.cols.has(c)?' open':''}" data-col="${c}"><span class="mlab">แถว ${c}<br><b class="c${k}">${code(k)}</b><br><span class="kit">${slotIcons(c,k,light)}</span></span>${[...Array(S.nr)].map((_,i)=>{const n=(c-1)*S.nr+i+1,x=S.abs.includes(n),h=S.handed.has(n),got=light&&(S.piles[k].some(b=>b.seat===n)||S.tray.some(b=>b.seat===n));
       return `<span class="seat${x?' x':h?' '+k:''}${got?' got':''}" data-seat="${n}">${x?'ขาด':n}</span>`}).join('')}</div>`}).join('')}</div></div>`;
 }
@@ -466,20 +509,21 @@ function say(t,k='',who=''){S.msg={t,k,who};renderStrip()}
 function submit(){
   const st=S.queue.shift();S.sent++;
   S.tray.push({id:++uid,seat:st.seat,set:st.set,name:st.name,r:((rnd()-.5)*8).toFixed(1)});
-  say(`“${pick(SAY)}”`,'',`เลขที่ ${st.seat}`);S.dirty=true;
+  say(`“${pk(SAY)}”`,'',`เลขที่ ${st.seat}`);S.dirty=true;
 }
 const mmss=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function timeout(){
   S.packed=true;S.running=false;if(D){D.g.remove();if(D.caret)D.caret.remove();D=null}render();
-  ov(`<h2>หมดเวลา!</h2><p>กรรมการกลางมาเก็บซองแล้ว ห้องนี้ไม่นับดาว</p><div class="row"><button id="menu">ตั้งค่า</button><button class="hot" id="go">ลองห้องใหม่</button></div>`);
+  {const st=STAGES.find(x=>x.k===S.phase)||STAGES[0];ov(`<h2>หมดเวลา! ⏰</h2><p>“${pk(['อาจารย์ขา ทันอยู่แล้ว สู้ๆ 💪','ไม่เป็นไรค่ะ เอาใหม่ได้','ชิลๆ ครับอาจารย์ ลองอีกที'])}”</p><button class="hot bigbtn" id="retry">↺ เล่น${st.i} ${st.n} ใหม่</button><div class="row"><button id="menu">เมนู</button><button id="go">ห้องใหม่</button></div>`,700)}
 }
 function tick(dt){
   if(!S.running||S.packed)return;
+  S.el=(S.el||0)+dt;
   if(S.phase==='watch'){wTick(dt);hud();if(S.dirty&&!D&&!P)render();return}
   if(S.rush>0)S.rush-=dt;
   if(S.limit){S.left-=dt*(S.rush>0?2:1);if(S.left<=0){timeout();return}}
   if(S.phase==='door'&&S.door.length){S.pat-=dt;const pb=$('#patb');if(pb)pb.style.width=Math.max(0,S.pat/patMax()*100)+'%';
-    if(S.pat<=0){S.pat=patMax();say(pick(['เร็วๆ หน่อยครับ คิวยาวแล้ว','จะสอบแล้วนะคะ!','ข้างหลังรอนานแล้ว~']),'wait','คิวข้างหลัง');if(S.limit)S.left-=2}}
+    if(S.pat<=0){S.pat=patMax();{const ln=pk(RX.queue);say(ln,'wait','คิวข้างหลัง');qBubble(ln)}if(S.limit)S.left-=2}}
   if(S.phase!=='collect'){hud();if(S.dirty&&!D&&!P)render();return}
   const target=45+135*(S.sent/S.total);
   S.clock+=(target-S.clock)*Math.min(1,dt*2);
@@ -497,7 +541,7 @@ const allIn=()=>S.running&&S.phase==='collect'&&!S.queue.length&&!S.tray.length;
 function hud(){
   const ck=$('#clock');ck.textContent=S.limit?(S.rush>0?'⏩ ':'⏱ ')+mmss(S.left):hhmm(S.clock);ck.classList.toggle('low',!!S.limit&&(S.left<20||S.rush>0));{const a=$('#alert'),lv=S.limit&&S.running&&S.phase!=='watch'&&S.left<20?Math.min(1,(20-S.left)/20):0;a.style.setProperty('--lv',lv.toFixed(2));a.classList.toggle('low',lv>0)}
   $('#tbar').style.width=(S.sent/S.total*100)+'%';
-  $('#room').textContent=`ห้อง ${S.room}`;
+  $('#room').textContent=`ห้อง ${S.room}`;$('#mbtn').hidden=!!S.prac;
   $('#prog').textContent=S.phase==='watch'?`คุมสอบ ${mmss(WT-S.w.t)}`:S.phase==='hand'?`แจก ${S.cols.size}/${S.nc}`:S.phase==='door'?`ประตู ${S.doorN-S.door.length}/${S.doorN}`:`${S.sent}/${S.total} เล่ม`;
   const ms=missions(),nd=ms.filter(x=>x.d).length,mb=$('#mbtn');
   mb.textContent=`ภารกิจ ${nd}/${ms.length}`;mb.classList.toggle('done',nd===ms.length-1||nd===ms.length);
@@ -511,7 +555,7 @@ function card(b,bad){
 function renderStrip(){
   const el=$('#strip'),m=S.msg;
   el.className='strip pad '+(m.k==='wait'?'warn':'');
-  const face=`<svg class="face" viewBox="0 0 40 40">${catFace(20,23,15,TEACH,'teach')}</svg>`;
+  const sm=/^เลขที่ (\d+)/.exec(m.who||''),face=`<svg class="face" viewBox="0 0 40 40">${sm?catFace(20,23,15,furOf(+sm[1]),''):catFace(20,23,15,TEACH,'teach')}</svg>`;
   el.innerHTML=face+`<div class="say">${m.who?`<b>${esc(m.who)}</b> `:''}${esc(m.t)}</div>`;
 }
 function render(bad){
@@ -663,11 +707,11 @@ function stuSVG(st){
   return g+'</svg>';
 }
 
-function doorNext(st){S.door.shift();if(!S.door.length){S.phase='hand';say((S.abs.length?`ขั้นที่ 2 แจกข้อสอบ · ขาด ${S.abs.length} คน`:'ขั้นที่ 2 แจกข้อสอบ · มาครบ')+' · ลากไปที่แถว')}S.tool=null;render()}
+function doorNext(st){S.door.shift();if(!S.door.length&&S.prac==='door'){pracDone();return}if(!S.door.length){S.phase='hand';S.leftAt=S.left;say((S.abs.length?`ขั้นที่ 2 แจกข้อสอบ · ขาด ${S.abs.length} คน`:'ขั้นที่ 2 แจกข้อสอบ · มาครบ')+' · ลากไปที่แถว')}S.tool=null;render()}
 function applyTool(t){
   const st=S.door[0];if(!st||S.busy)return;
   if(t!=='tuck'&&S.spare[t]<=0){say('ของสำรองหมดแล้ว','wait');return}
-  if(st.faults.includes(t)&&!st.fixed.includes(t)){st.fixed.push(t);if(t!=='tuck')S.spare[t]--;say(t==='tuck'?'ยัดเสื้อเรียบร้อย':'ขอบคุณครับ!');render();return}
+  if(st.faults.includes(t)&&!st.fixed.includes(t)){st.fixed.push(t);if(t!=='tuck')S.spare[t]--;const ln=pk(RX.fixed);setTimeout(()=>qBubble(ln,true),30);say(`“${ln}”`,'',`เลขที่ ${st.seat}`);if(0)say('');render();return}
   if(S.limit)S.left-=3;alarm();stamp(false,(t==='tie'&&st.sex==='f')?'เนคไทเฉพาะชาย':(t==='pin'&&st.sex==='m')?'เข็มกลัดเฉพาะหญิง':'มีอยู่แล้ว');
   say((t==='tie'&&st.sex==='f')?'เนคไทใส่เฉพาะผู้ชายค่ะ −3 วิ':(t==='pin'&&st.sex==='m')?'เข็มกลัดเฉพาะผู้หญิงครับ −3 วิ':'มีแล้วครับ −3 วิ','wait');
 }
@@ -679,24 +723,25 @@ function qBubble(t,front){S.qsay=front?null:{t,until:Date.now()+1700};const host
 let AC=null;
 function siren(){if(!save.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='square';o.frequency.setValueAtTime(680,t);o.frequency.linearRampToValueAtTime(1050,t+.18);o.frequency.linearRampToValueAtTime(680,t+.36);o.frequency.linearRampToValueAtTime(1050,t+.54);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.03);g.gain.setValueAtTime(.06,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.62)}catch(e){}}
 function alarm(){const a=$('#alert');a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),460);siren()}
-const GRUMBLE={f:['หนูใส่ครบแล้วนะคะ!','ใส่ครบนะคะ ดูดีๆ สิ','กระโปรงก็ใส่ เข็มกลัดก็มี!'],m:['ผมใส่ครบแล้วครับ!','อาจารย์ครับ ผมเรียบร้อยแล้ว 😤','เนคไทก็ผูกแล้วนะครับ!']};
-const PROTEST={shoe:'อ้าว! ใส่แตะยังเข้าได้เหรอ',bottom:'ยีนส์ก็เข้าได้เหรอคะ!',id:'ไม่มีบัตรยังเข้าได้เลย!',tuck:'เสื้อหลุดยังผ่านอีก!',pin:'ไม่มีเข็มกลัดก็ได้เหรอ?',tie:'ไม่ใส่เนคไทก็ได้เหรอครับ!'};
+const GRUMBLE={f:['หนูใส่ครบแล้วนะคะ!','ใส่ครบนะคะ ดูดีๆ สิ','กระโปรงก็ใส่ เข็มกลัดก็มี!','ดูดีๆ ก่อนนะคะ ใจบางแล้ว 😿','ห๊ะ ตรงไหนคะ งงในงง','อาจารย์ขาา หนูเป๊ะแล้วนะ','ไม่ไหวจะเคลียร์ค่ะ 😩'],m:['ผมใส่ครบแล้วครับ!','อาจารย์ครับ ผมเรียบร้อยแล้ว 😤','เนคไทก็ผูกแล้วนะครับ!','เดี๋ยวนะครับ ผมพลาดตรงไหน 🧐','ผมเรียบร้อยสุดในคิวแล้วนะ','อิหยังวะครับเนี่ย 😵','โอเคครับ…ต่อคิวใหม่ก็ได้ 🥲']};
+const PROTEST={shoe:['อ้าว! ใส่แตะยังเข้าได้เหรอ','แตะก็ได้เหรอ งั้นพรุ่งนี้ใส่บ้าง 👀','รองเท้าแตะผ่าน? ไม่แฟร์อะ'],bottom:['ยีนส์ก็เข้าได้เหรอคะ!','ยีนส์ผ่านด้วย? ตึงมาก','งั้นหนูกลับไปเปลี่ยนทำไมเนี่ย 😤'],id:['ไม่มีบัตรยังเข้าได้เลย!','บัตรไม่มีก็ผ่าน? ใจดีเกิ๊น','เอ๊ะ บัตรล่ะคะ? 🤨'],tuck:['เสื้อหลุดยังผ่านอีก!','ไม่ยัดเสื้อก็ได้เหรอ ขอบ้าง','เสื้อลอยๆ ก็ผ่านนี่นา 😶'],pin:['ไม่มีเข็มกลัดก็ได้เหรอ?','เข็มกลัดหายไปไหนคะ 👀','งั้นพรุ่งนี้ไม่ติดบ้างนะ'],tie:['ไม่ใส่เนคไทก็ได้เหรอครับ!','เนคไทไม่มีก็ผ่าน? เฟียสมาก','ผมผูกมาทำไมเนี่ย 😩']};
 function decide(ok){
   const st=S.door[0];if(!st||S.busy)return;
   const later=(walk)=>{S.busy=true;const e=document.querySelector('.stu');if(e)e.classList.add(walk);setTimeout(()=>{S.busy=false;if(S.phase==='door')doorNext(st)},750)};
   const left=st.faults.filter(x=>!st.fixed.includes(x)),hard=left.filter(x=>!FIXABLE[x]);
   S.pat=patMax();
   if(ok){
-    if(!left.length){stamp(true,'แต่งครบ');say(`เชิญครับ เลขที่ ${st.seat}`);later('in');return}
-    stamp(false,WHY[left[0]]);oops();say(`${PROTEST[left[0]]} ⏩`,'wait','คิวข้างหลัง');qBubble(PROTEST[left[0]]);later('in');return;
+    if(!left.length){stamp(true,'แต่งครบ');const ln=pk(st.sex==='f'?RX.inF:RX.inM);say(`“${ln}”`,'',`เลขที่ ${st.seat}`);qBubble(ln,true);later('in');return}
+    {const ln=pk(PROTEST[left[0]]);stamp(false,WHY[left[0]]);oops();say(`${ln} ⏩`,'wait','คิวข้างหลัง');qBubble(ln);later('in');return}
   }
-  if(!left.length){const gr=pick(GRUMBLE[st.sex]);stamp(false,'แต่งครบแล้ว');oops();say(gr+' ⏩','wait',`เลขที่ ${st.seat}`);qBubble(gr,true);later('out');return}
+  if(!left.length){const gr=pk(GRUMBLE[st.sex]);stamp(false,'แต่งครบแล้ว');oops();say(gr+' ⏩','wait',`เลขที่ ${st.seat}`);qBubble(gr,true);later('out');return}
   const easy=left.filter(x=>FIXABLE[x]&&(x==='tuck'||S.spare[x]>0));
-  stamp(true,WHY[hard[0]||left[0]]);say(!hard.length&&easy.length?`ถูก! คราวหน้า${x2th(easy[0])}ให้เลยก็ได้ เร็วกว่า`:GO[hard[0]||left[0]]);
+  stamp(true,WHY[hard[0]||left[0]]);{const ln=pk(RX.sent);say(!hard.length&&easy.length?`“${ln}” · ${x2th(easy[0])}ให้เลยก็ได้ เร็วกว่า`:`“${ln}” · ${GO[hard[0]||left[0]]}`,'',`เลขที่ ${st.seat}`);qBubble(ln,true)}
   S.door.push({...st,faults:[],fixed:[],back:true});later('out');
 }
 const x2th=x=>({tuck:'ยัดเสื้อ',pin:'ติดเข็มกลัด',tie:'ผูกเนคไท'})[x];
-const OOPS={'-ป':'ไม่มีกระดาษคำตอบ ฝนตรงไหนคะ','-อ':'ไม่มีสมุดคำตอบ เขียนอัตนัยตรงไหนครับ','+ป':'วิชานี้ไม่มีปรนัยนะคะ','+อ':'สมุดเกินมาครับ ไม่ต้องก็ได้'};
+const OOPS={'-ป':['ไม่มีกระดาษคำตอบ ฝนตรงไหนคะ'],'-อ':['ไม่มีสมุดคำตอบ เขียนตรงไหนครับ'],'+ป':['วิชานี้ไม่มีปรนัยนะคะ','กระดาษฝนเกินมาค่ะ พับนกได้ไหม 🕊️','ปรนัยมาจากไหนคะ งงในงง'],'+อ':['สมุดเกินมาครับ ไม่ต้องก็ได้','สมุดเพิ่มให้วาดรูปเหรอครับ 🎨','อัตนัยด้วยเหรอ ใจบางแล้ว 😿']};
+const WRONGQ=['นี่ข้อสอบ {a} ผมสอบ {b} ครับ','อาจารย์คะ นี่ {a} หนูสอบ {b} น้า','{a}? ผมไม่ได้ลงวิชานี้นะครับ 😳','{a} เหรอคะ หนูอ่าน {b} มาทั้งคืน 🥲'];
 function dealCol(c,items){
   if(S.cols.has(c)||S.dealing)return;
   const k=S.ab?(c%2?'A':'B'):'A',need=S.sub[k].kit;
@@ -704,8 +749,8 @@ function dealCol(c,items){
   if(!items.length){say('ลากกองกระดาษ ↑ มาวางที่แถว','wait');tipOn();return}
   const h=S.ck[c]||(S.ck[c]=new Set());let bad='';
   for(const it of items){
-    if(it.q){if(it.q!==k)bad=`“นี่ข้อสอบ ${code(it.q)} ผมสอบ ${code(k)} ครับ”`;else h.add('ข')}
-    else if(!need.includes(it.a))bad=`“${OOPS['+'+it.a]}”`;else h.add(it.a);
+    if(it.q){if(it.q!==k)bad=`“${pk(WRONGQ).replace('{a}',code(it.q)).replace('{b}',code(k))}”`;else h.add('ข')}
+    else if(!need.includes(it.a))bad=`“${pk(OOPS['+'+it.a])}”`;else h.add(it.a);
   }
   if(!bad&&!save.tipH){save.tipH=1;persist()}
   if(bad){S.combo=0;say(`แถว ${c}: ${bad}`,'wait');render();const m=document.querySelector(`.mcol[data-col="${c}"]`);if(m)m.classList.add('shake');return}
@@ -715,8 +760,8 @@ function dealCol(c,items){
   const ns=[...Array(S.nr)].map((_,i)=>(c-1)*S.nr+i+1).filter(n=>!S.abs.includes(n));
   ns.forEach((n,i)=>setTimeout(()=>{S.handed.add(n);const el=document.querySelector(`.seat[data-seat="${n}"]`);if(el)el.classList.add(k,'pop');
     if(i===ns.length-1){S.dealing=false;S.dirty=true;
-      if(S.cols.size===S.nc){document.querySelectorAll('.tiphand').forEach(x=>x.remove());S.kit.clear();S.kitQ=null;startWatch()}
-      else{const bonus=S.limit&&S.combo>=2?2:0;S.left+=bonus;say(`✓ แถว ${c}${S.combo>1?` · คอมโบ ×${S.combo}`:''}${bonus?' · +2 วิ':''}`)}}},i*(S.combo>2?25:45)));
+      if(S.cols.size===S.nc){document.querySelectorAll('.tiphand').forEach(x=>x.remove());S.kit.clear();S.kitQ=null;if(S.prac==='hand')pracDone();else startWatch()}
+      else{const bonus=S.limit&&S.combo>=2?2:0;S.left+=bonus;say(`✓ แถว ${c}${S.combo>1?` · คอมโบ ×${S.combo}`:''}${bonus?' · +2 วิ':''} · “${pk(RX.deal)}”`,'',`เลขที่ ${pick(ns)}`)}}},i*(S.combo>2?25:45)));
 }
 const WT=150;
 const watchOk=()=>!!(S.w&&S.w.done&&S.w.caught>=Math.max(1,Math.ceil(S.w.thrown/2)));
@@ -734,8 +779,8 @@ const present=()=>[...S.handed].filter(n=>n!==(S.w.out&&S.w.out.n)&&n!==S.w.back
 function addPts(v,k,n,label){const w=S.w;w.pts=Math.max(0,w.pts+v);w.log[k]++;if(n)popAt(n,label||((v>0?'+':'−')+Math.abs(v)),v>0?'ok':'miss');else popEl($('#wc'),(v>0?'+':'−')+Math.abs(v),v>0?'ok':'miss')}
 function popEl(e,t,cls){if(!e)return;const r=e.getBoundingClientRect(),d=document.createElement('div');d.className='fpop '+(cls||'');d.textContent=t;d.style.left=r.left+r.width/2+'px';d.style.top=r.top+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 function watchMap(){
-  const w=S.w,dk=$('#desk'),sh=Math.max(42,Math.min(96,Math.floor(((dk?dk.clientHeight:500)-(TR()?24:60))/(TR()?S.nc:S.nr))-6));
-  return `<div class="roomw${TR()?' tr':''}"><div class="front">หน้าห้อง</div><div class="map watch" style="--sh:${sh}px;grid-template-columns:repeat(${S.nc},minmax(0,1fr))">${S.rows.map(c=>`<div class="mcol">${[...Array(S.nr)].map((_,i)=>{const n=(c-1)*S.nr+i+1,x=S.abs.includes(n),gone=(w.out&&w.out.n===n)||w.back===n;
+  const w=S.w,dk=$('#desk'),sh=Math.max(32,Math.min(96,Math.floor(((dk?dk.clientHeight:500)-(TR()?24:60)-S.sets.length*19-12)/(TR()?S.nc:S.nr))-6));
+  return `<div class="roomw${TR()?' tr':''}"><div class="front">${board()}</div><div class="map watch" style="--sh:${sh}px;grid-template-columns:repeat(${S.nc},minmax(0,1fr))">${S.rows.map(c=>`<div class="mcol">${[...Array(S.nr)].map((_,i)=>{const n=(c-1)*S.nr+i+1,x=S.abs.includes(n),gone=(w.out&&w.out.n===n)||w.back===n;
     const poof=w.poof&&w.poof.includes(n);return `<span class="seat${x?' x':gone?' empty':' in'}${w.hand===n?' hand'+(w.htype==='pen'?' pen':''):''}${w.esc===n?' esc':''}${w.mark===n?' mark':''}${poof?' poof':''}" data-seat="${n}">${w.hand===n?(w.htype==='pen'?'✏️':'✋'):!x&&!gone?`<svg viewBox="2 2 36 36" class="ch">${catFace(20,24,13,furOf(n),poof?'poof':'')}</svg>`:''}</span>`}).join('')}</div>`).join('')}</div></div>`;
 }
 function popAt(n,t,cls){const e=document.querySelector(`.map.watch .seat[data-seat="${n}"]`);if(!e)return;const r=e.getBoundingClientRect(),d=document.createElement('div');d.className='fpop '+(cls||'');d.textContent=t;d.style.left=r.left+r.width/2+'px';d.style.top=r.top+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
@@ -761,7 +806,7 @@ function wTick(dt){
   const f=w.t/WT,busy=(w.hand||w.back)&&f<.35;
   if(!w.notes.length&&!busy){w.next-=dt;if(w.next<=0){throwNote();if(f>.55&&rnd()<.25+.45*(f-.55)/.45&&w.t<WT-4){w.dbl++;setTimeout(()=>{if(S.w===w&&!w.done&&S.running)throwNote()},450+rnd()*500)}w.next=Math.max(1.6,3.4-2*f)+rnd()*.9}}
   for(const o of [...w.notes]){o.life-=dt;if(o.life<=0){w.notes=w.notes.filter(x=>x!==o);if(w.mark===o.a||w.mark===o.b)w.mark=null;popAt(o.b,'หลุด!','miss');say('โพยหลุดไปแล้ว…','wait');S.dirty=true}}
-  if(w.hand&&w.esc!==w.hand){w.handT-=dt;if(w.handT<=0){const n=w.hand;w.hand=null;addPts(-2,'h',n);say(w.htype==='pen'?'ไม่มีปากกาเขียนเลย… 😿 −2':'ปล่อยยกมือค้าง… อั้นไม่ไหวแล้ว 😿 −2','wait');S.dirty=true}}
+  if(w.hand&&w.esc!==w.hand){w.handT-=dt;if(w.handT<=0){const n=w.hand;w.hand=null;addPts(-2,'h',n);say(`“${pk(w.htype==='pen'?RX.penNo:RX.wcNo)}” −2`,'wait',`เลขที่ ${n}`);S.dirty=true}}
   else if(!w.out&&!w.back&&(!w.notes.length||f>.35)&&(w.trips<4||w.pens<4)){w.handNext-=dt;if(w.handNext<=0&&w.t<WT-12){const bz=new Set(w.notes.flatMap(o=>[o.a,o.b])),ps=present().filter(n=>!bz.has(n));if(ps.length){w.hand=pick(ps);w.htype=w.trips>=4?'pen':w.pens>=4?'wc':rnd()<.5?'pen':'wc';w.handT=7;
       say(w.htype==='pen'?'✏️ ขอยืมปากกาครับ! แตะนักศึกษา แล้วแตะ ✏️':'✋ ขอไปห้องน้ำ! แตะนักศึกษา แล้วแตะ 🚽','',`เลขที่ ${w.hand}`);S.dirty=true}w.handNext=(f<.3?12:f<.7?8:10)+rnd()*4}}
   if(w.out){w.out.t-=dt;if(w.out.t<=0){w.back=w.out.n;w.out=null;say('กลับมาแล้ว! แตะโต๊ะเดิมของเขา');S.dirty=true}}
@@ -770,7 +815,7 @@ function wTick(dt){
 function endWatch(){
   const w=S.w;document.querySelectorAll('.wball,.fpop').forEach(x=>x.remove());w.done=true;w.notes=[];w.hand=null;w.esc=null;w.out=null;w.back=null;
   S.running=false;render();
-  ov(`<h2>หมดเวลาสอบ!</h2><div class="hw"><div class="wres">⭐ <b>${w.pts}</b></div><table class="pts"><tr><td>😾 จับโพย ${w.log.c}/${w.thrown}</td><td>+${w.log.c*10}</td></tr><tr><td>🚽 พาเข้าห้องน้ำ ${w.log.t}</td><td>+${w.log.t*5}</td></tr><tr><td>🪑 พากลับถูกโต๊ะ ${w.log.r}</td><td>+${w.log.r*5}</td></tr><tr><td>✏️ ให้ยืมปากกา ${w.log.p}</td><td>+${w.log.p*5}</td></tr>${w.log.x?`<tr><td>❌ แตะผิด ${w.log.x}</td><td>−${w.log.x*3}</td></tr>`:''}${w.log.h?`<tr><td>😿 ปล่อยยกมือค้าง ${w.log.h}</td><td>−${w.log.h*2}</td></tr>`:''}</table></div><p>${watchOk()?'ตาไวมาก! 😼':'จับให้ได้ครึ่งนึงนะ 😿'}</p><div class="row"><button class="hot" id="wnext">ไปเก็บสมุด →</button></div>`,1000);
+  ov(`<h2>หมดเวลาสอบ!</h2><div class="hw"><div class="wres">⭐ <b>${w.pts}</b></div><table class="pts"><tr><td>😾 จับโพย ${w.log.c}/${w.thrown}</td><td>+${w.log.c*10}</td></tr><tr><td>🚽 พาเข้าห้องน้ำ ${w.log.t}</td><td>+${w.log.t*5}</td></tr><tr><td>🪑 พากลับถูกโต๊ะ ${w.log.r}</td><td>+${w.log.r*5}</td></tr><tr><td>✏️ ให้ยืมปากกา ${w.log.p}</td><td>+${w.log.p*5}</td></tr>${w.log.x?`<tr><td>❌ แตะผิด ${w.log.x}</td><td>−${w.log.x*3}</td></tr>`:''}${w.log.h?`<tr><td>😿 ปล่อยยกมือค้าง ${w.log.h}</td><td>−${w.log.h*2}</td></tr>`:''}</table></div><p>${watchOk()?'ตาไวมาก! 😼':'จับให้ได้ครึ่งนึงนะ 😿'}</p><div class="row">${S.prac?`<button id="menu">เมนู</button><button class="hot" data-pr="watch">อีกรอบ</button>`:`<button class="hot" id="wnext">ไปเก็บสมุด →</button>`}</div>`,1000);
 }
 
 function scratchFx(){
@@ -782,25 +827,25 @@ function scratchFx(){
 function wTap(n){
   const w=S.w;if(S.abs.includes(n))return;
   const inN=w.notes.some(o=>o.a===n||o.b===n);
-  if(w.back&&!inN){if(n===w.back){w.back=null;addPts(5,'r',n,'+5 ที่เดิม');say('✓ นั่งที่เดิมแล้ว +5')}else if(!present().includes(n)){addPts(-3,'x',n);say('“ไม่ใช่ที่ผมครับ” −3','wait')}else say('ที่นี่มีคนนั่งแล้ว','wait');render();return}
+  if(w.back&&!inN){if(n===w.back){w.back=null;addPts(5,'r',n,'+5 ที่เดิม');const ln=pk(RX.back);say(`✓ +5 · “${ln}”`,'',`เลขที่ ${n}`);seatBubble(n,ln)}else if(!present().includes(n)){addPts(-3,'x',n);say(`“${pk(RX.wrongSeat)}” −3`,'wait')}else say('ที่นี่มีคนนั่งแล้ว','wait');render();return}
   if(w.hand===n&&!inN){w.esc=n;say('แตะ 🚽 ประตูห้องน้ำ');render();return}
   if(w.out&&w.out.n===n)return;
-  if(w.back&&n===w.back){w.back=null;addPts(5,'r',n,'+5 ที่เดิม');say('✓ นั่งที่เดิมแล้ว +5');render();return}
-  if(!inN){w.mark=null;alarm();addPts(-3,'x',n);const ln=pick(INNOCENT);say(`“${ln}” −3`,'wait',`เลขที่ ${n}`);seatBubble(n,ln);render();return}
+  if(w.back&&n===w.back){w.back=null;addPts(5,'r',n,'+5 ที่เดิม');const ln=pk(RX.back);say(`✓ +5 · “${ln}”`,'',`เลขที่ ${n}`);seatBubble(n,ln);render();return}
+  if(!inN){w.mark=null;alarm();addPts(-3,'x',n);const ln=pk(INNOCENT);say(`“${ln}” −3`,'wait',`เลขที่ ${n}`);seatBubble(n,ln);render();return}
   if(w.mark===n)return;
   const o=w.mark==null?null:w.notes.find(x=>(x.a===n&&x.b===w.mark)||(x.b===n&&x.a===w.mark));
   if(!o){w.mark=n;say('อีกตัวล่ะ?');render();return}
   w.notes=w.notes.filter(x=>x!==o);w.caught++;w.mark=null;w.poof=[o.a,o.b];setTimeout(()=>{if(S.w)S.w.poof=null;S.dirty=true},1000);scratchFx();
-  say(`แฮ่!! จับได้ +10 · โพย ${o.a} → ${o.b}`,'','อาจารย์แมวดำ');render();setTimeout(()=>addPts(10,'c',o.b,'+10 จับได้!'),120);
+  {const ln=pk(RX.caught),nt=pk(RX.note);say(`📝 โพยเขียนว่า “${nt}”`,'','แฮ่!! +10');setTimeout(()=>seatBubble(o.b,ln),700)}render();setTimeout(()=>addPts(10,'c',o.b,'+10 จับได้!'),120);
 }
-const INNOCENT=['หนูไม่ได้ทำนะคะ!','ผมไม่ได้ทำอะไรเลยอาจารย์!','อาจารย์ใส่ร้ายผม! เมี้ยว','หนูแค่บิดขี้เกียจเองค่ะ','ผมแค่เกาหูครับ!','ดูดีๆ สิคะอาจารย์ 😿','ผมนั่งเฉยๆ นะครับ!'];
+const INNOCENT=['หนูไม่ได้ทำนะคะ!','ผมไม่ได้ทำอะไรเลยอาจารย์!','อาจารย์ใส่ร้ายผม! เมี้ยว','หนูแค่บิดขี้เกียจเองค่ะ','ผมแค่เกาหูครับ!','ดูดีๆ สิคะอาจารย์ 😿','ผมนั่งเฉยๆ นะครับ!','หนูแค่ยืดเส้นค่ะ ไม่ได้ทำไร 🙆','ผมคิดข้อ 3 อยู่ครับ อย่าเพิ่งตัดสิน','ใส่ร้ายกันชัดๆ 😾','หนูกำลังมีสมาธิเลยค่ะ ตกใจหมด','ผมแค่หาว ไม่ได้ส่งสัญญาณนะ','วิชานี้ลอกไปทำไมคะ ตอบเมี้ยวทุกข้ออยู่แล้ว'];
 function seatBubble(n,t){setTimeout(()=>{const e=document.querySelector(`.map.watch .seat[data-seat="${n}"]`);if(!e)return;const r=e.getBoundingClientRect(),b=document.createElement('b');b.className='qb sb';b.textContent=t;b.style.left=Math.min(innerWidth-120,Math.max(8,r.left+r.width/2-40))+'px';b.style.top=(r.top-8)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1600)},30)}
 function wToilet(kind){
   const w=S.w;
   if(w.esc&&w.hand===w.esc&&kind!==w.htype){const n=w.esc,ln=w.htype==='pen'?'หนูขอปากกาค่ะ ไม่ได้ปวดฉี่!':'ผมจะไปห้องน้ำครับ ไม่ได้ขอปากกา!';alarm();addPts(-3,'x',n);say(`“${ln}” −3`,'wait',`เลขที่ ${n}`);seatBubble(n,ln);return}
-  if(kind==='pen'){if(w.esc&&w.hand===w.esc){const n=w.esc;w.hand=null;w.esc=null;w.pens++;render();addPts(5,'p',n,'+5 ปากกา');seatBubble(n,'ขอบคุณค่ะอาจารย์ 😺');say('ให้ยืมปากกาแล้ว +5');return}
+  if(kind==='pen'){if(w.esc&&w.hand===w.esc){const n=w.esc;w.hand=null;w.esc=null;w.pens++;render();addPts(5,'p',n,'+5 ปากกา');{const ln=pk(RX.pen);seatBubble(n,ln);say(`✏️ +5 · “${ln}”`,'',`เลขที่ ${n}`)}return}
     say(w.hand?'แตะคนที่ยกมือก่อน':'ยังไม่มีใครขอยืมปากกา','wait');return}
-  if(w.esc&&w.hand===w.esc){const n=w.esc;w.hand=null;w.esc=null;w.trips++;w.out={n,t:5};render();addPts(5,'t',null);say('พาไปห้องน้ำแล้ว +5 เดี๋ยวกลับมา');return}
+  if(w.esc&&w.hand===w.esc){const n=w.esc;w.hand=null;w.esc=null;w.trips++;w.out={n,t:5};const ln=pk(RX.wc);seatBubble(n,ln);render();addPts(5,'t',null);say(`🚽 +5 · “${ln}”`,'',`เลขที่ ${n}`);return}
   say(w.hand?'แตะคนที่ยกมือก่อน ✋':'ยังไม่มีใครขอไปห้องน้ำ','wait');
 }
 function lisKeep(a){
@@ -857,26 +902,52 @@ function trySeal(){
 }
 function seal(){
   S.packed=true;S.running=false;
+  if(S.prac){S.coverOk=true;render();pracDone();return}
   const st=Math.max(1,3-(S.fails>0?1:0)-(S.fails>2?1:0)-(S.limit&&S.left<S.limit*.25?1:0)-(watchOk()?0:1));
   save.rooms++;save.stars+=st;if(st===3)save.best3++;persist();
   const quote=st===3?pick(['เป๊ะทุกเล่ม','กรรมการกลางยิ้มกว้าง','ได้ขนมหนึ่งชิ้น']):st===2?'เรียบร้อย แก้นิดหน่อย':'ผ่าน! เหนื่อยหน่อย';
   S.coverOk=S.coverOk||!save.absent;render();
   const env=`<svg class="env" viewBox="0 0 320 170"><rect x="10" y="20" width="300" height="140" rx="6" fill="var(--env)"/><path d="M10 26 160 96 310 26" fill="none" stroke="var(--env2)" stroke-width="3"/><path d="M10 160 130 90M310 160 190 90" stroke="var(--env2)" stroke-width="2"/><rect x="60" y="104" width="200" height="48" rx="3" fill="#fff"/><text x="160" y="122" text-anchor="middle" font-size="12" font-family="Sarabun" font-weight="700">${esc(S.subj)}</text><text x="160" y="141" text-anchor="middle" font-size="12" font-family="Sarabun">ห้อง ${S.room} · มาสอบ ${S.total} · ขาด ${S.abs.length}</text><circle cx="160" cy="96" r="13" fill="var(--red)"/><text x="160" y="101" text-anchor="middle" font-size="12" fill="#fff" font-family="Mitr">ลับ</text></svg>`;
-  ov(`<h2>รับซองแล้ว!</h2>${env}<div class="stars">${'★'.repeat(st)}<s>${'★'.repeat(3-st)}</s></div><p>${quote}${S.limit?` · เหลือ ${mmss(S.left)}`:''}</p>
+  ov(`<h2>รับซองแล้ว!</h2>${env}<div class="envsub">${S.sets.map(k=>`<div><b class="tag2 ${k}">${code(k)}</b> ${esc(S.sub[k].name)}</div>`).join('')}</div><div class="stars">${'★'.repeat(st)}<s>${'★'.repeat(3-st)}</s></div><p>${quote}${S.limit?` · เหลือ ${mmss(S.left)}`:''}</p>
   <div class="row"><button id="menu">ตั้งค่า</button><button class="hot" id="go">ห้องถัดไป</button></div>`);
 }
 function rulesOv(lbl){const f={seat:3,sex:'f',faults:[],fixed:[]},m={seat:8,sex:'m',faults:[],fixed:[]};
   ov(`<h2>ระเบียบการแต่งกาย</h2><div class="rul"><div class="f">${stuSVG(f)}<span class="sx">ญ</span><small>📌 เข็มกลัด<br>👗 กระโปรง</small></div><div class="m">${stuSVG(m)}<span class="sx">ช</span><small>👔 เนคไท<br>👖 กางเกง</small></div></div><p class="rall">ทุกคน 🪪 บัตร · 👕 ยัดเสื้อ · 👞 หุ้มส้น</p><p class="rtip">📌 👔 👕 ลากใส่ให้ได้เลย</p><div class="row"><button class="hot" id="begin">${lbl||'เปิดประตู 🚪'}</button></div>`)}
 function ov(html,lock){$('#card').innerHTML=html;$('#ov').hidden=false;ovAt=Date.now();ovLock=lock||450}
 let ovAt=0,ovLock=450;
+const STAGES=[{k:'door',i:'🚪',n:'ตรวจชุด'},{k:'hand',i:'📄',n:'แจกข้อสอบ'},{k:'watch',i:'👀',n:'คุมสอบ'},{k:'collect',i:'📚',n:'เรียงสมุด'}];
+function practice(ph){
+  setup();S.prac=ph;S.limit=0;S.left=0;S.el=0;$('#desk').scrollTop=0;
+  const all=S.seats.filter(n=>!S.abs.includes(n));
+  if(ph==='door'){render();S.rulesSeen=true;rulesOv('เริ่มฝึก 🚪');return}
+  S.door=[];S.rulesSeen=true;
+  if(ph!=='hand'){S.rows.forEach(c=>S.cols.add(c));all.forEach(n=>S.handed.add(n))}
+  if(ph==='hand'){S.phase='hand';say('ฝึกแจกข้อสอบ · ลากไปที่แถว');render();$('#ov').hidden=true;S.running=true;return}
+  if(ph==='watch'){S.phase='hand';render();startWatch();return}
+  S.phase='collect';S.wait=1;say('ฝึกเรียงสมุด · น้อย → มาก');render();$('#ov').hidden=true;S.running=true;
+}
+function pracDone(){
+  const ph=S.prac,st=STAGES.find(x=>x.k===ph);S.running=false;S.packed=true;
+  ov(`<h2>${S.fails?'ผ่านแล้ว!':'เป๊ะมาก!'} ${st.i}</h2><p>ฝึก${st.n} · ใช้เวลา ${mmss(S.el||0)}${S.fails?` · พลาด ${S.fails}`:''}</p><div class="row"><button id="menu">เมนู</button><button class="hot" data-pr="${ph}">อีกรอบ</button></div>`,700);
+}
+function retryPhase(){
+  const ph=S.phase,bud={door:S.doorN*7+20,hand:S.nc*9+20,collect:S.total*5+40}[ph]||60;
+  S.packed=false;S.rush=0;S.fails++;S.left=Math.max(S.leftAt||0,bud);S.busy=false;S.pick=null;
+  if(ph==='door'){S.door=JSON.parse(JSON.stringify(S.door0));S.spare={pin:3,tie:3};S.pat=patMax()}
+  if(ph==='hand'){S.cols.clear();S.handed.clear();S.ck={};S.kit.clear();S.kitQ=null;S.combo=0;S.dealing=false}
+  if(ph==='collect'){S.queue=JSON.parse(JSON.stringify(S.queue0));S.tray=[];S.piles={A:[],B:[]};S.sent=0;S.wait=1}
+  $('#desk').scrollTop=0;$('#ov').hidden=true;S.running=true;say('เอาใหม่! ด่านนี้อีกรอบ ⏱ '+mmss(S.left));render();
+}
 function menu(){
   const tg=(k,t,d)=>`<button class="lvbtn" data-tg="${k}" aria-pressed="${save[k]}"><b>${save[k]?'☑':'☐'} ${t}</b>${d}</button>`;
-  ov(`<div class="logo">${catFace(40,40,26,TEACH,'teach')}</div><h2>มหาลัยแมวดำ</h2><p style="margin-top:-6px;font-size:12px;letter-spacing:.08em">BLACK CAT UNIVERSITY</p><p>ตรวจชุด → แจกข้อสอบ → คุมสอบ → เรียงสมุด → ปิดซอง</p>${tg('timed','จับเวลา','')}${tg('sound','เสียง','')}${tg('two','2 วิชาสลับแถว','แถวเว้นแถว คนละวิชา กันลอก')}${tg('absent','มีคนขาดสอบ','')}
-  ${save.rooms?`<p style="font-size:13px;margin-top:10px">${save.rooms} ห้อง · ★ ${save.stars}</p>`:''}
-  <div class="row"><button class="hot" id="go">เริ่ม</button></div>`);
+  ov(`<div class="logo">${catFace(40,40,26,TEACH,'teach')}</div>${ART.logo?`<img class="logoimg" src="${ART.logo}" alt="Blackcat Uni">`:'<h2 class="brand">Blackcat Uni</h2>'}<p class="brand2">มหาลัยแมวดำ</p>
+  <button class="hot bigbtn" id="go">▶ เล่นครบทั้งห้อง</button>
+  <p class="stgh">ฝึกเฉพาะด่าน</p><div class="stg">${STAGES.map(x=>`<button data-pr="${x.k}"><b>${x.i}</b>${x.n}</button>`).join('')}</div>
+  <details class="opts"><summary>⚙️ ตั้งค่า</summary>${tg('timed','จับเวลา','')}${tg('sound','เสียง','')}${tg('two','2 วิชาสลับแถว','')}${tg('absent','มีคนขาดสอบ','')}</details>
+  ${save.rooms?`<p style="font-size:13px;margin-top:8px;text-align:center">${save.rooms} ห้อง · ★ ${save.stars}</p>`:''}`);
 }
 function start(){setup();$('#desk').scrollTop=0;render();
-  ov(`<h2>ห้อง ${S.room}</h2><p><b>${S.seats.length} คน</b>${S.limit?` · ⏱ ${mmss(S.limit)}`:''}</p><div class="kits">${S.sets.map(k=>`<div><b class="tag2 ${k}">${code(k)}</b> ${qIcon(k)}${kitIcons(S.sub[k].kit)}</div>`).join('')}</div><div class="flow"><span><b>🚪</b>ตรวจชุด</span><span><b>📄</b>แจก</span><span><b>👀</b>คุมสอบ</span><span><b>📚</b>เรียง</span><span><b>✉️</b>ปิดซอง</span></div><div class="row"><button class="hot" id="begin">เริ่ม</button></div>`)}
+  ov(`<h2>ห้อง ${S.room}</h2><p><b>${S.seats.length} คน</b>${S.limit?` · ⏱ ${mmss(S.limit)}`:''}</p><div class="kits">${S.sets.map(k=>`<div class="kitrow"><b class="tag2 ${k}">${code(k)}</b> <span class="sname">${esc(S.sub[k].name)}</span> ${qIcon(k)}${kitIcons(S.sub[k].kit)}</div>`).join('')}</div><div class="flow"><span><b>🚪</b>ตรวจชุด</span><span><b>📄</b>แจก</span><span><b>👀</b>คุมสอบ</span><span><b>📚</b>เรียง</span><span><b>✉️</b>ปิดซอง</span></div><div class="row"><button class="hot" id="begin">เริ่ม</button></div>`)}
 document.addEventListener('pointerdown',down);
 // in-app webviews can grab the gesture for their own scrolling; block that while pressing a draggable thing
 const grab=e=>{const t=e.target;if(!S||!S.running)return;if(t.closest('.bk,.ptype,.tool')||(S.pick&&t.closest('.pile')))e.preventDefault()};
@@ -893,9 +964,11 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.tg){save[t.dataset.tg]=!save[t.dataset.tg];persist();menu()}
   else if(t.id==='go')start();
+  else if(t.dataset.pr)practice(t.dataset.pr);
+  else if(t.id==='retry')retryPhase();
   else if(t.id==='mbtn'&&S.running){S.running=false;ov(`<h2>ภารกิจ</h2><p><b>รายชื่อ ${S.seats.length} คน</b> · ${rowsText()}</p>${misHTML('ms')}<div class="row"><button class="hot" id="begin">ต่อ</button></div>`)}
   else if(t.id==='wgo'){$('#ov').hidden=true;S.running=true;S.dirty=true}
-  else if(t.id==='wnext'){$('#ov').hidden=true;S.phase='collect';S.wait=1;S.running=true;say('ขั้นที่ 4 เก็บสมุด เรียงเลข น้อย → มาก');render()}
+  else if(t.id==='wnext'){$('#ov').hidden=true;S.phase='collect';S.leftAt=S.left;S.wait=1;S.running=true;say(`ขั้นที่ 4 เก็บสมุด ${S.sets.map(k=>S.sub[k].name).join(' + ')} · เรียงเลข น้อย → มาก`);render()}
   else if(t.id==='rulesbtn'&&S.running&&S.phase==='door'){S.running=false;rulesOv('กลับ')}
   else if(t.id==='begin'&&S.phase==='door'&&!S.rulesSeen){S.rulesSeen=true;rulesOv()}
   else if(t.id==='begin'){S.running=true;$('#ov').hidden=true}
