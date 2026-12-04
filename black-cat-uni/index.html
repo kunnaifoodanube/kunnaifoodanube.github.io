@@ -162,7 +162,7 @@ footer[hidden]{display:none}
 .cB{color:#ffd0dc}
 .map.light .cA{color:var(--blue2)}
 .map.light .cB{color:var(--pink2)}
-.mini{min-height:30px;padding:2px 10px;font-size:13px;border-radius:15px;background:var(--green);margin-left:4px}
+.mini{min-height:36px;padding:2px 10px;font-size:13px;border-radius:15px;background:var(--green);margin-left:4px}
 .pi{display:inline-grid;place-items:center;width:15px;height:17px;border-radius:2px;font-style:normal;font-size:10px;font-weight:700;margin:0 1px;color:var(--ink);border:1px solid rgba(0,0,0,.35)}
 .pt{background:#fff}.pp{background:#ffd34d}.pe{background:#9fdcae}
 .kit{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;margin-top:2px;white-space:normal}
@@ -331,6 +331,29 @@ body.shake #app{animation:shake2 .45s}@keyframes shake2{10%,50%,90%{transform:tr
 .wbar .wc{width:64px}
 .wbar .wc+.wc{margin-left:6px}
 .wbar .wc.pn{margin-left:auto}
+
+/* door fits one screen: the cat shrinks, buttons never scroll away */
+.desk:has(.doorsc){overflow:hidden}
+.doorsc{height:100%;justify-content:flex-end;gap:8px}
+.doorsc .stu{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 24px 0}
+.doorsc .fig{flex:1 1 0;min-height:0;height:100%;width:auto;max-height:330px;aspect-ratio:120/230}
+.doorsc .nt{flex:none}
+.tool{flex:0 1 72px}@media(max-width:380px){.tool{min-height:60px;font-size:11px}}
+@media(max-width:360px){header{gap:6px}.room{font-size:15px}.prog{font-size:12px}.chip{padding:4px 8px;font-size:13px;min-height:34px}.clk{font-size:15px}}
+/* a booklet lifted out of a pile leaves no hole, so the red line matches what you see */
+.pile.sol .bk.gone{visibility:hidden;height:calc(72px - var(--st,30px))}
+.rbtn{margin-left:auto;background:#fff8e2}.rbtn b{font-size:24px;line-height:1}
+/* rules card: two dressed-right cats */
+.rul{display:flex;justify-content:center;gap:14px;margin:6px 0}
+.rul>div{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;border-radius:12px;padding:8px 6px;background:#e2eefa}
+.rul>div.f{background:#fde6ec}
+.rul .fig{width:100%;max-width:110px;height:auto}
+.rul .sx{font:600 22px Mitr,sans-serif;line-height:1}.rul .f .sx{color:var(--pink2)}.rul .m .sx{color:var(--blue2)}
+.rul small{font-size:14px;line-height:1.35;text-align:center;font-weight:600}
+.rall{text-align:center;font-size:15px;font-weight:600;margin:4px 0!important}
+.rtip{text-align:center;font-size:13px;opacity:.8;margin:0!important}
+.flow{display:flex;justify-content:space-between;gap:4px;margin:10px 0;text-align:center;font-size:12px;line-height:1.2}.flow b{display:block;font-size:24px}
+.ptl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0;font:600 14px Mitr,sans-serif}.ptl span{background:#efe9da;border-radius:10px;padding:2px 8px}.ptl .m{color:var(--red)}
 </style>
 
 <div id="app">
@@ -494,9 +517,9 @@ function renderStrip(){
 function render(bad){
   S.dirty=false;bad=bad||new Set();
   if(S.phase==='door'){
-    $('#tray').innerHTML=TOOLS.map(t=>`<button class="tool${S.tool===t.k?' on':''}" data-tool="${t.k}">${t.svg}<span>${t.n}${t.k==='tuck'?'':' ×'+S.spare[t.k]}</span></button>`).join('')+'<span class="queue">ลากของไปใส่<br>หรือแตะแล้วแตะคน</span>';
+    $('#tray').innerHTML=TOOLS.map(t=>`<button class="tool${S.tool===t.k?' on':''}" data-tool="${t.k}">${t.svg}<span>${t.n}${t.k==='tuck'?'':' ×'+S.spare[t.k]}</span></button>`).join('')+'<button class="tool rbtn" id="rulesbtn"><b>📋</b><span>ระเบียบ</span></button>';
     const st=S.door[0];
-    $('#desk').innerHTML=st?`<div class="doorsc"><div class="rules"><span class="rf"><b class="f">ญ</b> 👗 กระโปรง + 📌 เข็มกลัด</span><span class="rm"><b class="m">ช</b> 👖 กางเกง + 👔 เนคไท</span><span>🪪 บัตร <b>ทุกคน</b></span><span>👞 หุ้มส้น</span><span>👕 ยัดเสื้อ</span></div><div class="stu" data-seat="${st.seat}">${stuSVG(st)}<div class="nt">${st.back?'กลับมาแล้ว · ':''}เลขที่ ${st.seat}</div></div><div class="qline">${S.door.slice(1,5).map((q,i)=>`<span class="qc" style="--d:${i}"><svg viewBox="0 0 40 40">${catFace(20,24,15,furOf(q.seat),'')}</svg>${i===0&&S.qsay&&S.qsay.until>Date.now()?`<b class="qb">${esc(S.qsay.t)}</b>`:''}</span>`).join('')}${S.door.length>5?`<span class="qmore">+${S.door.length-5}</span>`:''}</div><div class="dec"><button class="okin" id="okin">🚪 ให้เข้าห้อง</button><button class="hot" id="sendout">↩ ไปแก้ก่อน</button></div><div class="pat"><i id="patb" style="width:${S.pat/patMax()*100}%"></i></div></div>`:'';
+    $('#desk').innerHTML=st?`<div class="doorsc"><div class="stu" data-seat="${st.seat}">${stuSVG(st)}<div class="nt">${st.back?'กลับมาแล้ว · ':''}เลขที่ ${st.seat}</div></div><div class="qline">${S.door.slice(1,5).map((q,i)=>`<span class="qc" style="--d:${i}"><svg viewBox="0 0 40 40">${catFace(20,24,15,furOf(q.seat),'')}</svg>${i===0&&S.qsay&&S.qsay.until>Date.now()?`<b class="qb">${esc(S.qsay.t)}</b>`:''}</span>`).join('')}${S.door.length>5?`<span class="qmore">+${S.door.length-5}</span>`:''}</div><div class="dec"><button class="okin" id="okin">🚪 ให้เข้าห้อง</button><button class="hot" id="sendout">↩ ไปแก้ก่อน</button></div><div class="pat"><i id="patb" style="width:${S.pat/patMax()*100}%"></i></div></div>`:'';
     hud();renderStrip();return;
   }
   if(S.phase==='watch'){
@@ -572,7 +595,7 @@ function move(e){
   if(!D){if(!P.el||Math.hypot(x-P.x0,y-P.y0)<7)return;startDrag(e)}
   D.g.style.left=(x-D.dx)+'px';D.g.style.top=(y-D.dy)+'px';
   const desk=$('#desk'),dr=desk.getBoundingClientRect();
-  if(y>dr.bottom-40)desk.scrollTop+=10;else if(y<dr.top+30&&y>dr.top-60)desk.scrollTop-=10;
+  {const ay=D.id!=null?y-AIM:y;if(ay>dr.bottom-36)desk.scrollTop+=6;else if(ay<dr.top+30&&ay>dr.top-60)desk.scrollTop-=6;}
   if(D.tool){const el=document.elementFromPoint(x,y),stu=el&&el.closest('.stu');if(stu)stu.classList.add('on');else document.querySelectorAll('.stu.on').forEach(q=>q.classList.remove('on'));D.stu=stu;return}
   if(D.kit){const el=document.elementFromPoint(x,y),col=el&&el.closest('.mcol');
     document.querySelectorAll('.mcol.on').forEach(m=>m!==col&&m.classList.remove('on'));if(col)col.classList.add('on');D.col=col;return}
@@ -640,7 +663,7 @@ function stuSVG(st){
   return g+'</svg>';
 }
 
-function doorNext(st){S.door.shift();if(!S.door.length){S.phase='hand';say((S.abs.length?`ขั้นที่ 2 แจกข้อสอบ · ขาด ${S.abs.length} คน`:'ขั้นที่ 2 แจกข้อสอบ · มาครบ')+' · ลากกองไปวางที่แถว ให้ครบตามไอคอน')}S.tool=null;render()}
+function doorNext(st){S.door.shift();if(!S.door.length){S.phase='hand';say((S.abs.length?`ขั้นที่ 2 แจกข้อสอบ · ขาด ${S.abs.length} คน`:'ขั้นที่ 2 แจกข้อสอบ · มาครบ')+' · ลากไปที่แถว')}S.tool=null;render()}
 function applyTool(t){
   const st=S.door[0];if(!st||S.busy)return;
   if(t!=='tuck'&&S.spare[t]<=0){say('ของสำรองหมดแล้ว','wait');return}
@@ -701,10 +724,10 @@ function startWatch(){
   S.phase='watch';S.w={t:0,next:1.5,notes:[],dbl:0,mark:null,caught:0,thrown:0,pts:0,log:{c:0,t:0,r:0,x:0,h:0,p:0},esc:null,hand:null,htype:'wc',pens:0,handT:0,handNext:11,out:null,back:null,trips:0,done:false};
   say('ขั้นที่ 3 คุมสอบ','','อาจารย์แมวดำ');render();S.running=false;
   const cat=(x,f)=>`<g>${catFace(x,46,20,f,'')}</g>`;
-  ov(`<h2>คุมสอบ 2 นาทีครึ่ง</h2><div class="hw"><div><svg class="demo" viewBox="0 0 260 110"><rect x="18" y="72" width="60" height="12" rx="3" fill="#c8a57a"/><rect x="182" y="72" width="60" height="12" rx="3" fill="#c8a57a"/>${cat(48,FUR[0])}${cat(212,FUR[1])}<circle class="dball" r="7" fill="#fffdf5" stroke="#c9bfa9" stroke-width="2"/><g class="dt1"><circle cx="48" cy="46" r="27" fill="none" stroke="var(--red)" stroke-width="4"/><text x="48" y="104" text-anchor="middle" font-size="15" font-family="Mitr">① คนโยน</text></g><g class="dt2"><circle cx="212" cy="46" r="27" fill="none" stroke="var(--red)" stroke-width="4"/><text x="212" y="104" text-anchor="middle" font-size="15" font-family="Mitr">② คนรับ</text></g></svg>
-  <p class="how"><b>โพยปลิว</b> → แตะ <b>คนโยน</b> และ <b>คนรับ</b> ให้ครบ 2 คน<br><small>ยิ่งนานยิ่งชุลมุน ช่วงท้ายโยนทีละ 2 ก้อน!</small></p>
-  <p class="how">✋ <b>ขอเข้าห้องน้ำ</b> → แตะนักศึกษา แล้วแตะ <b>🚽</b><br>พอกลับมา แตะ <b>โต๊ะเดิม</b> ของเขา</p><p class="how">✏️ <b>ขอยืมปากกา</b> → แตะนักศึกษา แล้วแตะ <b>✏️</b></p></div>
-  <table class="pts"><tr><td>😾 จับโพยได้</td><td>+10</td></tr><tr><td>🚽 พาไปห้องน้ำ</td><td>+5</td></tr><tr><td>🪑 พากลับโต๊ะถูก</td><td>+5</td></tr><tr><td>✏️ ให้ยืมปากกา</td><td>+5</td></tr><tr><td>❌ แตะผิดตัว / ผิดโต๊ะ</td><td>−3</td></tr><tr><td>😿 ปล่อยยกมือค้าง</td><td>−2</td></tr></table></div>
+  ov(`<h2>คุมสอบ ${mmss(WT)}</h2><div class="hw"><div><svg class="demo" viewBox="0 0 260 110"><rect x="18" y="72" width="60" height="12" rx="3" fill="#c8a57a"/><rect x="182" y="72" width="60" height="12" rx="3" fill="#c8a57a"/>${cat(48,FUR[0])}${cat(212,FUR[1])}<circle class="dball" r="7" fill="#fffdf5" stroke="#c9bfa9" stroke-width="2"/><g class="dt1"><circle cx="48" cy="46" r="27" fill="none" stroke="var(--red)" stroke-width="4"/><text x="48" y="104" text-anchor="middle" font-size="15" font-family="Mitr">① คนโยน</text></g><g class="dt2"><circle cx="212" cy="46" r="27" fill="none" stroke="var(--red)" stroke-width="4"/><text x="212" y="104" text-anchor="middle" font-size="15" font-family="Mitr">② คนรับ</text></g></svg>
+  <p class="how">📝 แตะ <b>คนโยน</b> + <b>คนรับ</b></p>
+  <p class="how">✋ แตะแมว → <b>🚽</b> → แตะ<b>โต๊ะเดิม</b></p><p class="how">✏️ แตะแมว → <b>✏️</b></p></div>
+  <div class="ptl"><span>😾 +10</span><span>🚽 +5</span><span>🪑 +5</span><span>✏️ +5</span><span class="m">❌ −3</span><span class="m">😿 −2</span></div></div>
   <div class="row"><button class="hot" id="wgo">เริ่มคุมสอบ</button></div>`);
 }
 const present=()=>[...S.handed].filter(n=>n!==(S.w.out&&S.w.out.n)&&n!==S.w.back);
@@ -747,7 +770,7 @@ function wTick(dt){
 function endWatch(){
   const w=S.w;document.querySelectorAll('.wball,.fpop').forEach(x=>x.remove());w.done=true;w.notes=[];w.hand=null;w.esc=null;w.out=null;w.back=null;
   S.running=false;render();
-  ov(`<h2>หมดเวลาสอบ!</h2><div class="hw"><div class="wres">⭐ <b>${w.pts}</b></div><table class="pts"><tr><td>😾 จับโพย ${w.log.c}/${w.thrown}</td><td>+${w.log.c*10}</td></tr><tr><td>🚽 พาเข้าห้องน้ำ ${w.log.t}</td><td>+${w.log.t*5}</td></tr><tr><td>🪑 พากลับถูกโต๊ะ ${w.log.r}</td><td>+${w.log.r*5}</td></tr><tr><td>✏️ ให้ยืมปากกา ${w.log.p}</td><td>+${w.log.p*5}</td></tr>${w.log.x?`<tr><td>❌ แตะผิด ${w.log.x}</td><td>−${w.log.x*3}</td></tr>`:''}${w.log.h?`<tr><td>😿 ปล่อยยกมือค้าง ${w.log.h}</td><td>−${w.log.h*2}</td></tr>`:''}</table></div><p>${watchOk()?'ตาไวมาก อาจารย์แมวดำ!':'โพยหลุดไปเยอะ รอบหน้าจับให้ได้ครึ่งนึงนะ'}</p><div class="row"><button class="hot" id="wnext">ไปเก็บสมุด →</button></div>`);
+  ov(`<h2>หมดเวลาสอบ!</h2><div class="hw"><div class="wres">⭐ <b>${w.pts}</b></div><table class="pts"><tr><td>😾 จับโพย ${w.log.c}/${w.thrown}</td><td>+${w.log.c*10}</td></tr><tr><td>🚽 พาเข้าห้องน้ำ ${w.log.t}</td><td>+${w.log.t*5}</td></tr><tr><td>🪑 พากลับถูกโต๊ะ ${w.log.r}</td><td>+${w.log.r*5}</td></tr><tr><td>✏️ ให้ยืมปากกา ${w.log.p}</td><td>+${w.log.p*5}</td></tr>${w.log.x?`<tr><td>❌ แตะผิด ${w.log.x}</td><td>−${w.log.x*3}</td></tr>`:''}${w.log.h?`<tr><td>😿 ปล่อยยกมือค้าง ${w.log.h}</td><td>−${w.log.h*2}</td></tr>`:''}</table></div><p>${watchOk()?'ตาไวมาก! 😼':'จับให้ได้ครึ่งนึงนะ 😿'}</p><div class="row"><button class="hot" id="wnext">ไปเก็บสมุด →</button></div>`,1000);
 }
 
 function scratchFx(){
@@ -842,7 +865,10 @@ function seal(){
   ov(`<h2>รับซองแล้ว!</h2>${env}<div class="stars">${'★'.repeat(st)}<s>${'★'.repeat(3-st)}</s></div><p>${quote}${S.limit?` · เหลือ ${mmss(S.left)}`:''}</p>
   <div class="row"><button id="menu">ตั้งค่า</button><button class="hot" id="go">ห้องถัดไป</button></div>`);
 }
-function ov(html){$('#card').innerHTML=html;$('#ov').hidden=false}
+function rulesOv(lbl){const f={seat:3,sex:'f',faults:[],fixed:[]},m={seat:8,sex:'m',faults:[],fixed:[]};
+  ov(`<h2>ระเบียบการแต่งกาย</h2><div class="rul"><div class="f">${stuSVG(f)}<span class="sx">ญ</span><small>📌 เข็มกลัด<br>👗 กระโปรง</small></div><div class="m">${stuSVG(m)}<span class="sx">ช</span><small>👔 เนคไท<br>👖 กางเกง</small></div></div><p class="rall">ทุกคน 🪪 บัตร · 👕 ยัดเสื้อ · 👞 หุ้มส้น</p><p class="rtip">📌 👔 👕 ลากใส่ให้ได้เลย</p><div class="row"><button class="hot" id="begin">${lbl||'เปิดประตู 🚪'}</button></div>`)}
+function ov(html,lock){$('#card').innerHTML=html;$('#ov').hidden=false;ovAt=Date.now();ovLock=lock||450}
+let ovAt=0,ovLock=450;
 function menu(){
   const tg=(k,t,d)=>`<button class="lvbtn" data-tg="${k}" aria-pressed="${save[k]}"><b>${save[k]?'☑':'☐'} ${t}</b>${d}</button>`;
   ov(`<div class="logo">${catFace(40,40,26,TEACH,'teach')}</div><h2>มหาลัยแมวดำ</h2><p style="margin-top:-6px;font-size:12px;letter-spacing:.08em">BLACK CAT UNIVERSITY</p><p>ตรวจชุด → แจกข้อสอบ → คุมสอบ → เรียงสมุด → ปิดซอง</p>${tg('timed','จับเวลา','')}${tg('sound','เสียง','')}${tg('two','2 วิชาสลับแถว','แถวเว้นแถว คนละวิชา กันลอก')}${tg('absent','มีคนขาดสอบ','')}
@@ -850,13 +876,14 @@ function menu(){
   <div class="row"><button class="hot" id="go">เริ่ม</button></div>`);
 }
 function start(){setup();$('#desk').scrollTop=0;render();
-  ov(`<h2>ห้อง ${S.room}</h2><p><b>รายชื่อ ${S.seats.length} คน</b> · ${S.nc} แถว แถวละ ${S.nr}</p><div class="kits">${S.sets.map(k=>`<div><b class="tag2 ${k}">${code(k)}</b> ${regCount(k)} คน · ${qIcon(k)}ข้อสอบ + ${kitIcons(S.sub[k].kit)} ${kitName(S.sub[k].kit)}</div>`).join('')}</div><ul class="ms">${missions().map(x=>`<li><span class="ck"></span><span>${esc(x.t)}</span></li>`).join('')}</ul><p style="font-size:13px">เครื่องแบบ: รองเท้าหุ้มส้น · กระโปรง/กางเกงสีเข้ม · ยัดเสื้อ · เข็มกลัด (ญ) · เนคไท (ช) · บัตร นศ.</p><div class="row"><button class="hot" id="begin">เริ่ม</button></div>`)}
+  ov(`<h2>ห้อง ${S.room}</h2><p><b>${S.seats.length} คน</b>${S.limit?` · ⏱ ${mmss(S.limit)}`:''}</p><div class="kits">${S.sets.map(k=>`<div><b class="tag2 ${k}">${code(k)}</b> ${qIcon(k)}${kitIcons(S.sub[k].kit)}</div>`).join('')}</div><div class="flow"><span><b>🚪</b>ตรวจชุด</span><span><b>📄</b>แจก</span><span><b>👀</b>คุมสอบ</span><span><b>📚</b>เรียง</span><span><b>✉️</b>ปิดซอง</span></div><div class="row"><button class="hot" id="begin">เริ่ม</button></div>`)}
 document.addEventListener('pointerdown',down);
 // in-app webviews can grab the gesture for their own scrolling; block that while pressing a draggable thing
 const grab=e=>{const t=e.target;if(!S||!S.running)return;if(t.closest('.bk,.ptype,.tool')||(S.pick&&t.closest('.pile')))e.preventDefault()};
 document.addEventListener('touchstart',grab,{passive:false});
 document.addEventListener('touchmove',e=>{if(P||D)e.preventDefault()},{passive:false});
 document.addEventListener('click',e=>{
+  if(e.target.closest('#card')&&!e.target.closest('[data-d],[data-tg]')&&Date.now()-ovAt<ovLock)return;
   const su=e.target.closest('.stu');if(su&&S.phase==='door'&&S.running){if(S.tool)applyTool(S.tool);return}
   if(e.target.closest('#okin')&&S.phase==='door'&&S.running){decide(true);return}
   if(e.target.closest('#sendout')&&S.phase==='door'&&S.running){decide(false);return}
@@ -869,6 +896,8 @@ document.addEventListener('click',e=>{
   else if(t.id==='mbtn'&&S.running){S.running=false;ov(`<h2>ภารกิจ</h2><p><b>รายชื่อ ${S.seats.length} คน</b> · ${rowsText()}</p>${misHTML('ms')}<div class="row"><button class="hot" id="begin">ต่อ</button></div>`)}
   else if(t.id==='wgo'){$('#ov').hidden=true;S.running=true;S.dirty=true}
   else if(t.id==='wnext'){$('#ov').hidden=true;S.phase='collect';S.wait=1;S.running=true;say('ขั้นที่ 4 เก็บสมุด เรียงเลข น้อย → มาก');render()}
+  else if(t.id==='rulesbtn'&&S.running&&S.phase==='door'){S.running=false;rulesOv('กลับ')}
+  else if(t.id==='begin'&&S.phase==='door'&&!S.rulesSeen){S.rulesSeen=true;rulesOv()}
   else if(t.id==='begin'){S.running=true;$('#ov').hidden=true}
   else if(t.id==='mapbtn'&&S.running){S.running=false;ov(`<h2>ผังห้อง</h2><p style="font-size:13px">ขีดเขียว = ส่งแล้ว</p>${mapHTML(true)}<div class="row"><button class="hot" id="begin">ต่อ</button></div>`)}
   else if(t.id==='pack'){if(!t.disabled)tryPack()}
