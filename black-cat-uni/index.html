@@ -319,11 +319,11 @@ body.shake #app{animation:shake2 .45s}@keyframes shake2{10%,50%,90%{transform:tr
 .qc{position:relative;width:calc(44px - var(--d)*5px);height:calc(44px - var(--d)*5px);opacity:calc(1 - var(--d)*.15)}
 .qc svg{width:100%;height:100%}
 .qmore{font:600 14px Mitr,sans-serif;color:#fff3e0;margin-left:4px;align-self:center}
-.qb{position:absolute;bottom:100%;left:50%;transform:translateX(-30%);margin-bottom:6px;background:#fff;color:var(--ink);font:600 13px Sarabun,sans-serif;padding:4px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 0 0 2px var(--red),0 4px 8px rgba(0,0,0,.25);animation:pop .25s;z-index:3}
-.qb::after{content:'';position:absolute;top:100%;left:24%;border:7px solid transparent;border-top-color:#fff}
+.qb{position:absolute;bottom:100%;left:50%;transform:translateX(-30%);margin-bottom:6px;background:#fff;color:var(--ink);font:600 13px Sarabun,sans-serif;padding:4px 10px;border-radius:12px;white-space:nowrap;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;box-shadow:0 0 0 2px var(--red),0 4px 8px rgba(0,0,0,.25);animation:bpop .25s;z-index:3}@keyframes bpop{0%{scale:.9}60%{scale:1.04}}
+.qb::after{content:'';position:absolute;top:100%;left:var(--tl,24%);margin-left:var(--tm,0);border:7px solid transparent;border-top-color:#fff}.qb.wr{white-space:normal;line-height:1.3}.qb.dn::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#fff}
 .stu{position:relative}.qb.fr{bottom:auto;top:6px;left:50%;transform:translateX(-50%);font-size:15px}.qb.fr::after{display:none}
 @media(prefers-reduced-motion:reduce){#alert.low{animation:none}}
-.qb.sb{position:fixed;bottom:auto;transform:translateY(-100%);margin:0;z-index:59;font-size:15px}.qb.sb::after{left:30px}
+.qb.sb{position:fixed;bottom:auto;transform:translateY(-100%);margin:0;z-index:59;font-size:15px}
 
 .map.watch .seat.hand.pen{background:#dcecff}
 .map.watch .seat.toss .ch{animation:toss .26s ease-out}@keyframes toss{30%{transform:translateY(3px) rotate(-10deg)}60%{transform:translateY(-4px) rotate(8deg)}}
@@ -362,7 +362,7 @@ body.shake #app{animation:shake2 .45s}@keyframes shake2{10%,50%,90%{transform:tr
 .rhead{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 6px}.rhead h2{margin:0!important;font-size:21px;line-height:1.15}.rhead small{font:600 13px Mitr,sans-serif;opacity:.7}.rlogo{width:44px;height:auto;flex:none}img.rlogo{width:64px}
 .pgood,.pbad{border-radius:12px;padding:4px 8px 6px;margin:4px 0;border:2.5px solid #3f9a5a;background:#eaf6ec}.pbad{border-color:#c8463b;background:#fcecea}
 .ph{font:700 16px Mitr,sans-serif;color:#2c7a45;text-align:center}.pbad .ph{color:#b5352b}
-.rul2{display:flex;align-items:center;justify-content:center;gap:6px}.rul2 .fig{width:auto;height:min(19vh,150px);display:block}.rul2 ul{margin:0;padding:0;list-style:none;font-size:14px;font-weight:600;line-height:1.55;white-space:nowrap}
+.rul2{display:flex;align-items:center;justify-content:center;gap:6px}.rul2 .fig{width:auto;height:min(19vh,150px);display:block}.rul2 .cf,.rul2 .cm{display:flex;flex-direction:column;align-items:center}.rul2 .rx{font-size:12.5px;white-space:nowrap;line-height:1.1}.rul2 ul{margin:0;padding:0;list-style:none;font-size:14px;font-weight:600;line-height:1.55;white-space:nowrap}
 .bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 2px}.bgrid span{position:relative;display:flex;flex-direction:column;align-items:center}.bgrid svg{width:100%;max-width:52px;height:min(5.5vh,42px)}
 .bgrid span::after{content:'';position:absolute;left:50%;top:0;width:min(5.5vh,42px);height:min(5.5vh,42px);transform:translateX(-50%);background:linear-gradient(45deg,transparent 46%,#d8332a 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#d8332a 46% 54%,transparent 54%);opacity:.85}
 .bgrid i{font-style:normal;font-size:11.5px;font-weight:600;line-height:1.1;text-align:center}
@@ -409,7 +409,7 @@ const bagM=new Map(),lastM=new Map();
 function pk(a){let b=bagM.get(a);if(!b||!b.length){b=shuffle(a);if(b.length>1&&b[b.length-1]===lastM.get(a))b.unshift(b.pop());bagM.set(a,b)}const x=b.pop();lastM.set(a,x);return x}
 const RX={
  inF:['ขอบคุณค่า อาจารย์ใจดีที่สุดในจักรวาล ✨','วันนี้ลุคเรียบร้อยตัวแม่ค่ะ 💅','ผ่านฉลุย ปังมากก','เข้าห้องแบบมงลง 👑','ใจฟูเลยค่ะ ขอบคุณน้า','เป๊ะทุกจุด จึ้งมากค่ะ','รีดเสื้อตั้งแต่ตีห้า คุ้มค่า 🥹','สาธุ ขอให้ข้อสอบง่าย 🙏'],
- inM:['ขอบคุณคร้าบ งานดีย์','ผ่านแล้ว ใจชื้นเลยครับ','เท่ไหมครับอาจารย์ 😎','วันนี้ฟิตเต็มร้อยครับ','ยัดเสื้อเป็นแล้วครับ ดูคลิปมา','สาธุ ขอให้ออกข้อที่อ่าน 🙏','โอเคครับ ลุยยย','เรียบร้อยแบบไม่ไหวจะเคลียร์ครับ'],
+ inM:['ขอบคุณคร้าบ งานดีย์','ผ่านแล้ว ใจชื้นเลยครับ','เท่ไหมครับอาจารย์ 😎','วันนี้ฟิตเต็มร้อยครับ','ผูกเนคไทเป็นแล้วครับ ดูคลิปมา','สาธุ ขอให้ออกข้อที่อ่าน 🙏','โอเคครับ ลุยยย','เรียบร้อยแบบไม่ไหวจะเคลียร์ครับ'],
  fixed:['อาจารย์ช่วยชีวิตไว้ 🥹','เกือบไปแล้ว ขอบคุณน้าา','ฮีลใจมากครับ','ใจบางเลยค่ะ ขอบคุณค่ะ','เซฟชีวิตผมไว้ครับ','ไม่ลืมบุญคุณค่ะ 🙏'],
  sent:['โอเคค่ะ ไปแก้แป๊บ เขินเลย 🫣','ยอมรับครับ พลาดเอง','เดี๋ยวมาใหม่นะ ✌️','ช็อตฟีลนิดนึงครับ','แงง ลืมจริงๆ ค่ะ','รอแป๊บครับ วิ่งแปปเดียว 🏃','บทเรียนชีวิตค่ะ 😮‍💨','ไม่เป็นไรค่ะ ถือว่าคาร์ดิโอ'],
  queue:['คิวยาวแล้วน้าา 😩','ขาเริ่มชาแล้วค่ะ','ข้างหน้าทำอะไรกันอยู่ครับ 👀','จะสอบแล้วนะคะ ใจเต้นแรง','รอนานจนอ่านหนังสือจบเล่มแล้ว'],
@@ -431,30 +431,69 @@ const SUBJ=[['มว101','เหมียววิทยาเบื้องต
  ['กล120','กล่องกระดาษศึกษา'],['กล233','วิศวกรรมการมุดถุง'],['กล250','การยัดตัวใหญ่ลงกล่องเล็ก'],['กล318','สถาปัตยกรรมบ้านแมวที่แมวไม่ใช้'],
  ['ขน101','การทิ้งขนบนเสื้อสีดำ'],['ขน240','ภาษามนุษย์ประยุกต์ (ฟังแต่ไม่ทำ)'],['ขน315','จิตวิทยาการเมินเจ้าของ'],['ขน320','การเลียตัวต่อหน้าแขก'],
  ['ลข110','การล่าจุดเลเซอร์ที่จับไม่ได้'],['ลข205','การซุ่มโจมตีขาคนเดินผ่าน'],['ลข240','การจับแมลงวันในอากาศ (ภาคทฤษฎี)'],['ลข330','การวิ่งพล่านตอนเที่ยงคืนโดยไม่มีเหตุผล']];
-const FUR=[{n:'orange',c:'#f0a04b',e:'#d27a26',st:'#d27a26'},{n:'gray',c:'#a7adb5',e:'#7d848d',st:'#7d848d'},{n:'white',c:'#f7f3ea',e:'#e3d9c6'},{n:'siamese',c:'#ead2a6',e:'#5a4636',mask:1},{n:'calico',c:'#f7f3ea',e:'#d9822b',cal:1},{n:'brown',c:'#7a6a5c',e:'#4f4339',st:'#4f4339'},{n:'black',c:'#2e2b33',e:'#4a4552'}];
+/* Student cats are put together at random from parts: coat (colour + pattern), eye colour, ears, long fur, a small accessory.
+   Every part can be swapped for an image (see art/README-art.md). */
+const COATS=[{n:'orange',c:'#f0a04b',st:'#d27a26',pat:'tabby'},{n:'cream',c:'#f3d3a0',pat:'solid'},{n:'gray',c:'#a7adb5',st:'#7d848d',pat:'tabby'},
+ {n:'blue',c:'#8d99ab',pat:'solid'},{n:'white',c:'#f7f3ea',pat:'solid'},{n:'black',c:'#2e2b33',pat:'solid',dark:1},
+ {n:'tuxedo',c:'#2e2b33',w:'#f7f3ea',pat:'bi',dark:1},{n:'cow',c:'#f7f3ea',e:'#2e2b33',pat:'cow'},{n:'calico',c:'#f7f3ea',pat:'cal'},
+ {n:'tortie',c:'#3a302b',e:'#c9722e',pat:'tort',dark:1},{n:'siamese',c:'#ead2a6',e:'#5a4636',pat:'mask'},{n:'brown',c:'#7a6a5c',st:'#4f4339',pat:'tabby'},
+ {n:'orangewhite',c:'#f0a04b',w:'#f7f3ea',pat:'bi'},{n:'graywhite',c:'#8f96a0',w:'#f7f3ea',pat:'bi'}];
+const FUR=COATS;
+const EYES={yellow:'#f2c14e',green:'#79c267',blue:'#6fb4e8',amber:'#e0892c',odd:'#6fb4e8'};
+const ACCS=['clip','flower','bandaid','blush','leaf'];
+function makeLook(){const co=pick(COATS);
+  const eye=co.n==='siamese'?'blue':co.dark?pick(['yellow','green','amber','yellow']):pick(['yellow','green','amber','yellow','green','blue','odd']);
+  return{...co,eye,fold:rnd()<.18,fluff:rnd()<.22,acc:rnd()<.35?pick(ACCS):null}}
 /* ART: swap any drawing for an image. Keys and canvas sizes are listed in art/README-art.md.
    window.CAT_ART can be set by art/art-map.js (made by art/prep_art.py) before this script. */
 const ART=Object.assign({},window.CAT_ART||{});
 const artImg=(k,x,y,w,h)=>`<image href="${ART[k]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
 const L=(k,svg)=>ART[k]?artImg(k,0,0,120,230):svg;
-function catFace(cx,cy,r,f,mood){const k=(f.dark&&mood==='teach')?'teacher':'face.'+(f.n||'black')+(mood==='poof'?'.poof':''),k2='face.'+(f.n||'black');
-  const key=ART[k]?k:(mood==='poof'||mood==='')&&ART[k2]?k2:null;return key?artImg(key,cx-r*1.25,cy-r*1.45,r*2.5,r*2.5):(mood==='teach'?suit(cx,cy,r):'')+catHead(cx,cy,r,f,mood)}
+function catFace(cx,cy,r,f,mood){
+  if(mood==='teach')return ART.teacher?artImg('teacher',cx-r*1.25,cy-r*1.45,r*2.5,r*2.5):suit(cx,cy,r)+catHead(cx,cy,r,f,'teach');
+  const fk='face.'+f.n+(f.fold?'.fold':''),bk=ART[fk]?fk:ART['face.'+f.n]?'face.'+f.n:null;
+  if(!bk)return catHead(cx,cy,r,f,mood);
+  const x=cx-r*1.25,y=cy-r*1.45,w=r*2.5,ek=mood==='poof'?'eyes.poof':'eyes.'+(f.eye||'yellow');
+  let g=artImg(bk,x,y,w,w)+(ART[ek]?artImg(ek,x,y,w,w):eyesSVG(cx,cy,r,f,mood));
+  if(mood==='poof'&&ART.poof)g+=artImg('poof',x,y,w,w);
+  if(f.acc)g+=ART['acc.'+f.acc]?artImg('acc.'+f.acc,x,y,w,w):accSVG(cx,cy,r,f);
+  return g}
 /* teacher: black suit, white shirt, tie the same yellow as the eyes, no glasses */
 function suit(cx,cy,r){const k=r/20,P=(x,y)=>`${cx+x*k} ${cy+y*k}`;
   return`<path d="M${P(-30,44)}Q${P(-28,18)} ${P(-9,15)}H${cx+9*k}Q${P(28,18)} ${P(30,44)}Z" fill="#33323c"/><path d="M${P(-9,15)}L${P(0,34)}L${P(9,15)}Z" fill="#fff"/><path d="M${P(-9,15)}L${P(-3,30)}L${P(-12,22)}ZM${P(9,15)}L${P(3,30)}L${P(12,22)}Z" fill="#4a4955"/><path d="M${P(-2.5,16)}h${5*k}l${-1*k} ${4*k}l${2.5*k} ${14*k}l${-4*k} ${5*k}l${-4*k} ${-5*k}l${2.5*k} ${-14*k}z" fill="#f5d33a"/>`}
-const furOf=n=>FUR[(n*5+(n>>2)*3)%FUR.length];
+const furOf=n=>(typeof S!=='undefined'&&S&&S.looks)?(S.looks[n]||(S.looks[n]=makeLook())):COATS[(n*5+(n>>2)*3)%COATS.length];
+function eyesSVG(cx,cy,r,f,mood){const k=r/20,P=(x,y)=>`${cx+x*k} ${cy+y*k}`;
+  if(mood==='poof')return`<path d="M${P(-10,-4)}l${5*k} ${3*k}l${-5*k} ${3*k}M${P(10,-4)}l${-5*k} ${3*k}l${5*k} ${3*k}" stroke="${f.dark?'#f2c14e':'#2b2420'}" stroke-width="${2*k}" fill="none" stroke-linecap="round"/>`;
+  const teach=mood==='teach',col=teach?'#f5d33a':EYES[f.eye]||'#f2c14e',col2=f.eye==='odd'?'#f2c14e':col,pw=teach?.9:1.5;let g='';
+  [[-7,col],[7,col2]].forEach(([dx,c])=>{g+=`<ellipse cx="${cx+dx*k}" cy="${cy-1*k}" rx="${3*k}" ry="${3.4*k}" fill="${c}" stroke="#2b2420" stroke-width="${.5*k}"/><ellipse cx="${cx+dx*k}" cy="${cy-0.8*k}" rx="${pw*k}" ry="${2.7*k}" fill="#1d1b22"/>`+(r>9?`<circle cx="${cx+(dx-1)*k}" cy="${cy-2.4*k}" r="${.85*k}" fill="#fff"/>`:'')});
+  return g}
+function accSVG(cx,cy,r,f){const k=r/20,P=(x,y)=>`${cx+x*k} ${cy+y*k}`;
+  return{clip:`<path d="M${P(13,-22)}l${1.6*k} ${3.4*k}l${3.6*k} ${.4*k}l${-2.7*k} ${2.4*k}l${.8*k} ${3.6*k}l${-3.3*k} ${-1.9*k}l${-3.3*k} ${1.9*k}l${.8*k} ${-3.6*k}l${-2.7*k} ${-2.4*k}l${3.6*k} ${-.4*k}z" fill="#f2c14e" stroke="#b8862a" stroke-width="${.6*k}"/>`,
+   flower:`<g fill="#f59ab5">${[0,72,144,216,288].map(a=>`<circle cx="${cx+(-14+3*Math.cos(a*Math.PI/180))*k}" cy="${cy+(-16+3*Math.sin(a*Math.PI/180))*k}" r="${2.4*k}"/>`).join('')}</g><circle cx="${cx-14*k}" cy="${cy-16*k}" r="${1.8*k}" fill="#f2c14e"/>`,
+   bandaid:`<g transform="rotate(-25 ${cx+11*k} ${cy+6*k})"><rect x="${cx+6*k}" y="${cy+4*k}" width="${10*k}" height="${4*k}" rx="${2*k}" fill="#f1c9a0" stroke="#c99a6b" stroke-width="${.5*k}"/><rect x="${cx+9.5*k}" y="${cy+4*k}" width="${3*k}" height="${4*k}" fill="#e6b588"/></g>`,
+   blush:`<ellipse cx="${cx-11*k}" cy="${cy+6*k}" rx="${3.2*k}" ry="${1.8*k}" fill="#f59ab5" opacity=".75"/><ellipse cx="${cx+11*k}" cy="${cy+6*k}" rx="${3.2*k}" ry="${1.8*k}" fill="#f59ab5" opacity=".75"/>`,
+   leaf:`<path d="M${P(1,-17)}q${-1*k} ${-8*k} ${7*k} ${-10*k}q${0} ${8*k} ${-7*k} ${10*k}z" fill="#79c267" stroke="#4e8f43" stroke-width="${.6*k}"/>`}[f.acc]||''}
+/* eyes + accessory on top of a body image whose head is drawn without eyes */
+function headExtras(cx,cy,r,f){const x=cx-r*1.25,y=cy-r*1.45,w=r*2.5,ek='eyes.'+(f.eye||'yellow');
+  return(ART[ek]?artImg(ek,x,y,w,w):eyesSVG(cx,cy,r,f,''))+(f.acc?(ART['acc.'+f.acc]?artImg('acc.'+f.acc,x,y,w,w):accSVG(cx,cy,r,f)):'')}
 function catHead(cx,cy,r,f,mood){
-  const k=r/20,ink=f.dark?'#f5d33a':'#2b2420',P=(x,y)=>`${cx+x*k} ${cy+y*k}`;
-  let g=`<path d="M${P(-19,-4)}L${P(-17,-26)}L${P(-4,-17)}z" fill="${f.c}"/><path d="M${P(19,-4)}L${P(17,-26)}L${P(4,-17)}z" fill="${f.c}"/>`;
-  g+=`<path d="M${P(-15,-9)}L${P(-15,-20)}L${P(-8,-15)}z" fill="${f.dark?'#5b5560':'#f2a7b0'}"/><path d="M${P(15,-9)}L${P(15,-20)}L${P(8,-15)}z" fill="${f.dark?'#5b5560':'#f2a7b0'}"/>`;
+  const k=r/20,P=(x,y)=>`${cx+x*k} ${cy+y*k}`,earC=f.pat==='mask'?f.e:f.c,inner=f.dark?'#5b5560':'#f2a7b0';
+  let g='';
+  if(f.fold)g+=`<path d="M${P(-19,-7)}Q${P(-19,-20)} ${P(-7,-18)}Q${P(-10,-11)} ${P(-19,-7)}z" fill="${earC}"/><path d="M${P(19,-7)}Q${P(19,-20)} ${P(7,-18)}Q${P(10,-11)} ${P(19,-7)}z" fill="${f.pat==='cow'?f.e:earC}"/>`;
+  else g+=`<path d="M${P(-19,-4)}L${P(-17,-26)}L${P(-4,-17)}z" fill="${f.pat==='cow'?f.e:earC}"/><path d="M${P(19,-4)}L${P(17,-26)}L${P(4,-17)}z" fill="${earC}"/><path d="M${P(-15,-9)}L${P(-15,-20)}L${P(-8,-15)}z" fill="${inner}"/><path d="M${P(15,-9)}L${P(15,-20)}L${P(8,-15)}z" fill="${inner}"/>`;
+  if(f.fluff)g+=`<path d="M${P(-19,0)}l${-5*k} ${3*k}l${4*k} ${1*k}l${-4*k} ${4*k}l${6*k} ${-1*k}zM${P(19,0)}l${5*k} ${3*k}l${-4*k} ${1*k}l${4*k} ${4*k}l${-6*k} ${-1*k}z" fill="${f.w||f.c}"/>`;
   g+=`<ellipse cx="${cx}" cy="${cy}" rx="${21*k}" ry="${18*k}" fill="${f.c}"/>`;
-  if(f.st)g+=`<path d="M${P(-5,-17)}v${6*k}M${P(0,-18)}v${7*k}M${P(5,-17)}v${6*k}" stroke="${f.st}" stroke-width="${2.2*k}" stroke-linecap="round"/>`;
-  if(f.mask)g+=`<ellipse cx="${cx}" cy="${cy+5*k}" rx="${9*k}" ry="${7*k}" fill="${f.e}"/>`;
-  if(f.cal)g+=`<path d="M${P(-20,-6)}q${6*k} ${-12*k} ${14*k} ${-10*k}q${-2*k} ${8*k} ${-12*k} ${12*k}z" fill="#d9822b"/><path d="M${P(8,-16)}q${10*k} 0 ${12*k} ${8*k}q${-8*k} 0 ${-12*k} ${-8*k}z" fill="#3b332c"/>`;
-  g+=mood==='poof'?`<path d="M${P(-10,-4)}l${5*k} ${3*k}l${-5*k} ${3*k}M${P(10,-4)}l${-5*k} ${3*k}l${5*k} ${3*k}" stroke="${ink}" stroke-width="${2*k}" fill="none" stroke-linecap="round"/>`
-    :`<ellipse cx="${cx-7*k}" cy="${cy-1*k}" rx="${2.4*k}" ry="${3*k}" fill="${ink}"/><ellipse cx="${cx+7*k}" cy="${cy-1*k}" rx="${2.4*k}" ry="${3*k}" fill="${ink}"/>`;
-  g+=`<path d="M${P(-2,4)}h${4*k}l${-2*k} ${2.4*k}z" fill="${f.dark?'#8a8290':'#e8828f'}"/><path d="M${P(-4,8)}q${2*k} ${2.5*k} ${4*k} 0q${2*k} ${2.5*k} ${4*k} 0" stroke="${f.dark?'#8a8290':'#2b2420'}" stroke-width="${1.3*k}" fill="none" stroke-linecap="round"/>`;
-  if(r>10)g+=`<path d="M${P(-9,5)}l${-12*k} ${-2*k}M${P(-9,7)}l${-12*k} ${2*k}M${P(9,5)}l${12*k} ${-2*k}M${P(9,7)}l${12*k} ${2*k}" stroke="${f.dark?'#8a8290':'#8b7b6b'}" stroke-width="${.9*k}"/>`;
+  if(f.pat==='tabby')g+=`<path d="M${P(-5,-17)}v${6*k}M${P(0,-18)}v${7*k}M${P(5,-17)}v${6*k}M${P(-20,0)}h${5*k}M${P(-20,4)}h${4*k}M${P(20,0)}h${-5*k}M${P(20,4)}h${-4*k}" stroke="${f.st}" stroke-width="${2.2*k}" stroke-linecap="round"/>`;
+  if(f.pat==='mask')g+=`<ellipse cx="${cx}" cy="${cy+5*k}" rx="${9*k}" ry="${7*k}" fill="${f.e}"/>`;
+  if(f.pat==='cal')g+=`<path d="M${P(-20,-6)}q${6*k} ${-12*k} ${14*k} ${-10*k}q${-2*k} ${8*k} ${-12*k} ${12*k}z" fill="#d9822b"/><path d="M${P(8,-16)}q${10*k} 0 ${12*k} ${8*k}q${-8*k} 0 ${-12*k} ${-8*k}z" fill="#3b332c"/>`;
+  if(f.pat==='tort')g+=`<path d="M${P(-20,-4)}q${5*k} ${-11*k} ${13*k} ${-11*k}q${-3*k} ${7*k} ${-13*k} ${11*k}z" fill="${f.e}"/><path d="M${P(6,-15)}q${9*k} ${-1*k} ${13*k} ${6*k}q${-7*k} ${1*k} ${-13*k} ${-6*k}z" fill="#8a4a25"/><ellipse cx="${cx+12*k}" cy="${cy+9*k}" rx="${4*k}" ry="${3*k}" fill="${f.e}"/>`;
+  if(f.pat==='cow')g+=`<ellipse cx="${cx-9*k}" cy="${cy-6*k}" rx="${8.5*k}" ry="${7*k}" fill="${f.e}"/><ellipse cx="${cx+13*k}" cy="${cy+7*k}" rx="${4*k}" ry="${3*k}" fill="${f.e}"/>`;
+  if(f.pat==='bi')g+=`<path d="M${P(-15,13)}Q${P(0,21)} ${P(15,13)}Q${P(12,1)} ${P(0,0)}Q${P(-12,1)} ${P(-15,13)}z" fill="${f.w}"/><path d="M${P(-2.5,-17)}h${5*k}l${-1*k} ${17*k}h${-3*k}z" fill="${f.w}"/>`;
+  g+=eyesSVG(cx,cy,r,f,mood);
+  const dk=f.dark&&f.pat!=='bi';
+  g+=`<path d="M${P(-2,4)}h${4*k}l${-2*k} ${2.4*k}z" fill="${dk?'#8a8290':'#e8828f'}"/><path d="M${P(-4,8)}q${2*k} ${2.5*k} ${4*k} 0q${2*k} ${2.5*k} ${4*k} 0" stroke="${dk?'#8a8290':'#2b2420'}" stroke-width="${1.3*k}" fill="none" stroke-linecap="round"/>`;
+  if(r>10)g+=`<path d="M${P(-9,5)}l${-12*k} ${-2*k}M${P(-9,7)}l${-12*k} ${2*k}M${P(9,5)}l${12*k} ${-2*k}M${P(9,7)}l${12*k} ${2*k}" stroke="${dk?'#8a8290':'#8b7b6b'}" stroke-width="${.9*k}"/>`;
+  if(f.acc)g+=accSVG(cx,cy,r,f);
   return g;
 }
 const TEACH={n:'teacher',c:'#1d1b22',e:'#3a3640',dark:1};
@@ -490,12 +529,12 @@ function setup(){
   const s2=sj.find(x=>x[0].slice(0,2)!==sj[0][0].slice(0,2));
   const kk=shuffle(KITS);
   const sub={A:{code:sj[0][0],name:sj[0][1],kit:kk[0]},B:{code:s2[0],name:s2[1],kit:kk[1]}};
-  S={ab,cap,nr,nc,rows,seats,abs,rowOf,setOf,sub,subj:ab?sub.A.code+' และ '+sub.B.code:sub.A.code+' '+sub.A.name,room:4201+Math.floor(rnd()*30),queue,total:queue.length,sent:0,sets:ab?['A','B']:['A'],
+  S={looks:{},ab,cap,nr,nc,rows,seats,abs,rowOf,setOf,sub,subj:ab?sub.A.code+' และ '+sub.B.code:sub.A.code+' '+sub.A.name,room:4201+Math.floor(rnd()*30),queue,total:queue.length,sent:0,sets:ab?['A','B']:['A'],
      phase:'door',handed:new Set(),kitQ:null,
-     tray:[],piles:{A:[],B:[]},fails:0,coverOk:false,limit:save.timed?Math.round(queue.length*4.5+nc*4+60+Math.min(16,queue.length)*6):0,door:[],doorN:0,rush:0,pat:6,tool:null,left:0,wait:1,clock:30,running:false,packed:false,msg:{t:'ขั้นที่ 1 เปิดประตู ตรวจเครื่องแบบ',k:''},sel:null,kit:new Set(),cols:new Set(),ck:{},combo:0,dirty:true};
+     tray:[],piles:{A:[],B:[]},fails:0,coverOk:false,limit:save.timed?Math.round(queue.length*4.5+nc*4+60+Math.min(16,queue.length)*6):0,door:[],doorN:0,spare:4,rush:0,pat:6,tool:null,left:0,wait:1,clock:30,running:false,packed:false,msg:{t:'ขั้นที่ 1 เปิดประตู ตรวจเครื่องแบบ',k:''},sel:null,kit:new Set(),cols:new Set(),ck:{},combo:0,dirty:true};
   S.left=S.limit;
   S.door=shuffle(queue).slice(0,Math.min(16,queue.length)).map(q=>{const sex=rnd()<.5?'f':'m',f=[];
-    if(rnd()<.72){const pool=['top','bottom','shoe','id','head','head','tuck','tuck'];const n=rnd()<.7?1:2;while(f.length<n){const x=pick(pool);if(!f.includes(x)&&!(x==='tuck'&&f.includes('top'))&&!(x==='top'&&f.includes('tuck')))f.push(x)}}
+    if(rnd()<.72){const pool=['top','bottom','shoe','id','head','head','tuck','tuck','acc','acc'];const n=rnd()<.7?1:2;while(f.length<n){const x=pick(pool);if(!f.includes(x)&&!(['tuck','acc'].includes(x)&&f.includes('top'))&&!(x==='top'&&(f.includes('tuck')||f.includes('acc'))))f.push(x)}}
     return{seat:q.seat,name:q.name,sex,faults:f,fixed:[],v:outfit(sex)}});
   S.doorN=S.door.length;S.door0=JSON.parse(JSON.stringify(S.door));S.queue0=JSON.parse(JSON.stringify(S.queue));S.leftAt=S.limit;S.el=0;
 }
@@ -572,9 +611,10 @@ function renderStrip(){
 function render(bad){
   S.dirty=false;bad=bad||new Set();
   if(S.phase==='door'){
-    $('#tray').innerHTML=TOOLS.map(t=>`<button class="tool${S.tool===t.k?' on':''}" data-tool="${t.k}">${t.svg}<span>${t.n}</span></button>`).join('')+'<button class="tool rbtn" id="rulesbtn"><b>📋</b><span>ระเบียบ</span></button>';
+    $('#tray').innerHTML=TOOLS.map(t=>`<button class="tool${S.tool===t.k?' on':''}" data-tool="${t.k}">${t.svg}<span>${t.n}${t.k==='acc'?' ×'+S.spare:''}</span></button>`).join('')+'<button class="tool rbtn" id="rulesbtn"><b>📋</b><span>ระเบียบ</span></button>';
     const st=S.door[0];
     $('#desk').innerHTML=st?`<div class="doorsc"><div class="stu" data-seat="${st.seat}">${stuSVG(st)}<div class="nt">${st.back?'กลับมาแล้ว · ':''}เลขที่ ${st.seat}</div></div><div class="qline">${S.door.slice(1,5).map((q,i)=>`<span class="qc" style="--d:${i}"><svg viewBox="0 0 40 40">${catFace(20,24,15,furOf(q.seat),'')}</svg>${i===0&&S.qsay&&S.qsay.until>Date.now()?`<b class="qb">${esc(S.qsay.t)}</b>`:''}</span>`).join('')}${S.door.length>5?`<span class="qmore">+${S.door.length-5}</span>`:''}</div><div class="dec"><button class="okin" id="okin">🚪 ให้เข้าห้อง</button><button class="hot" id="sendout">↩ ไปแก้ก่อน</button></div><div class="pat"><i id="patb" style="width:${S.pat/patMax()*100}%"></i></div></div>`:'';
+    {const qb=document.querySelector('.qline .qb');if(qb){const hr=qb.parentNode.getBoundingClientRect();keepIn(qb,hr.left+hr.width/2)}}
     hud();renderStrip();return;
   }
   if(S.phase==='watch'){
@@ -692,8 +732,9 @@ function up(e){
   if(p.pile&&S.pick){const {idx}=idxIn(p.pile,x,y,S.pick);place(S.pick,p.pile,idx)}
 }
 const TOOLS=[{k:'head',n:'ถอดหมวก/แว่น',svg:'<svg viewBox="0 0 30 30" width="28" height="28"><path d="M5 15q10-14 20 0z" fill="#B5473C"/><path d="M20 14h8q1 3-3 3h-5z" fill="#8a2f27"/><rect x="5" y="19" width="8" height="6" rx="2" fill="#222"/><rect x="17" y="19" width="8" height="6" rx="2" fill="#222"/><path d="M13 21h4" stroke="#222" stroke-width="2"/></svg>'},
+ {k:'acc',n:'เนคไท/เข็ม',svg:'<svg viewBox="0 0 30 30" width="28" height="28"><path d="M7 3h6l-2 4 3 13-4 4-4-4 3-13z" fill="#1f3463"/><circle cx="21" cy="17" r="6" fill="#e0b422" stroke="#8a6a00"/><path d="M18 22l-2 6 4-2M24 22l2 6-4-2" fill="#2f6fb0"/></svg>'},
  {k:'tuck',n:'ยัดเสื้อ',svg:'<svg viewBox="0 0 30 30" width="28" height="28"><rect x="5" y="4" width="20" height="14" rx="2" fill="#fff" stroke="#888"/><rect x="4" y="18" width="22" height="4" fill="#222"/><rect x="13" y="18" width="4" height="4" fill="#d9b44a"/><path d="M15 23v5M12 25l3 3 3-3" stroke="#d8332a" stroke-width="2" fill="none"/></svg>'}];
-const FIXABLE={head:1,tuck:1};
+const FIXABLE={head:1,tuck:1,acc:1};
 /* outfit pieces: every piece is its own layer on the same 120x230 canvas, so the game can mix any combination.
    Correct: shirt (tucked/untucked), trousers, skirt, shoes. Wrong (from the dress-code poster): tshirt, tanktop, camisole,
    jeans, jeans.shorts, jeans.skirt, sandals, slides (open heel), cap, sunglasses. */
@@ -702,8 +743,8 @@ const outfit=sex=>({top:sex==='f'?pick(['tshirt','camisole','tshirt']):pick(['ts
   shoe:pick(['sandals','slides']),hat:pick(['cap','sunglasses']),pants:sex==='f'&&rnd()<.3,tee:pick(['#e9784f','#6cb37a','#f2c14e','#8c7ae6'])});
 const LBL={tshirt:'เสื้อยืด',tanktop:'เสื้อกล้าม',camisole:'สายเดี่ยว',jeans:'ยีนส์','jeans.shorts':'ขาสั้น','jeans.skirt':'กระโปรงยีนส์',sandals:'รองเท้าแตะ',slides:'รองเท้าเปิดส้น',cap:'หมวก',sunglasses:'แว่นกันแดด'};
 const wrongOf=(st,x)=>{const v=st.v||{};return x==='top'?v.top||'tshirt':x==='bottom'?v.bot||'jeans':x==='shoe'?v.shoe||'sandals':x==='head'?v.hat||'cap':null};
-const why=(st,x)=>x==='tuck'?'เสื้อไม่ยัด':x==='id'?'ไม่มีบัตร':LBL[wrongOf(st,x)];
-const go=(st,x)=>({top:'กลับไปเปลี่ยนเสื้อ',bottom:st.sex==='f'?'กลับไปเปลี่ยนกระโปรง':'กลับไปเปลี่ยนกางเกง',shoe:'วิ่งไปเปลี่ยนรองเท้า',id:'ไปเอาบัตรมาก่อน',tuck:'ไปยัดเสื้อในห้องน้ำ',head:'ถอดเก็บก่อนนะ'})[x];
+const why=(st,x)=>x==='acc'?(st.sex==='f'?'ไม่มีเข็มกลัด':'ไม่มีเนคไท'):x==='tuck'?'เสื้อไม่ยัด':x==='id'?'ไม่มีบัตร':LBL[wrongOf(st,x)];
+const go=(st,x)=>({top:'กลับไปเปลี่ยนเสื้อ',bottom:st.sex==='f'?'กลับไปเปลี่ยนกระโปรง':'กลับไปเปลี่ยนกางเกง',shoe:'วิ่งไปเปลี่ยนรองเท้า',id:'ไปเอาบัตรมาก่อน',tuck:'ไปยัดเสื้อในห้องน้ำ',acc:st.sex==='f'?'ไปยืมเข็มกลัดเพื่อน':'ไปยืมเนคไทเพื่อน',head:'ถอดเก็บก่อนนะ'})[x];
 const PC={
  skirt:()=>`<path d="M40 126h40l9 66H31z" fill="#1b1b1b"/><path d="M60 128v62" stroke="#333"/>`,
  trousers:()=>`<rect x="40" y="128" width="19" height="82" rx="3" fill="#1b1b1b"/><rect x="61" y="128" width="19" height="82" rx="3" fill="#1b1b1b"/>`,
@@ -718,23 +759,26 @@ const PC={
  tshirt:(c='#e9784f')=>`<path d="M34 64h52l14 18-11 8-3-6v62H34V84l-3 6-11-8z" fill="${c}"/><path d="M50 64q10 9 20 0" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="3"/><path d="M50 104q10-8 18 0q-8 8-18 0zM68 104l6-5v10z" fill="rgba(255,255,255,.85)"/>`,
  tanktop:()=>`<path d="M40 64h8q12 14 24 0h8v84H40z" fill="#3fa7a0"/><path d="M48 64q12 14 24 0" stroke="#2c7d77" stroke-width="3" fill="none"/><path d="M40 70q-4 30 0 30M80 70q4 30 0 30" stroke="#2c7d77" fill="none"/>`,
  camisole:()=>`<path d="M44 64v18M76 64v18" stroke="#e2577a" stroke-width="2"/><path d="M40 82q20-6 40 0v58H40z" fill="#f5a3bd"/><path d="M40 86q20-6 40 0" stroke="#e2577a" stroke-width="2" fill="none"/>`,
+ tie:()=>`<path d="M57 66h6l-1 5 4 34-6 6-6-6 4-34z" fill="#1f3463"/>`,
+ pin:()=>`<circle cx="74" cy="80" r="5" fill="#e0b422" stroke="#8a6a00"/><path d="M71 85l-2 7 4-2M77 85l2 7-4-2" fill="#2f6fb0"/>`,
  idcard:()=>`<path d="M50 63l-6 30M70 63l-4 30" stroke="#2f6fb0" stroke-width="2" fill="none"/><rect x="40" y="92" width="22" height="28" rx="2" fill="#fff" stroke="#2f6fb0" stroke-width="2"/><rect x="40" y="92" width="22" height="7" fill="#2f6fb0"/><circle cx="51" cy="108" r="4" fill="#ccc"/>`,
  cap:()=>`<path d="M40 24q20-28 40 0z" fill="#B5473C"/><path d="M76 22h18q2 5-5 6H74z" fill="#8a2f27"/><circle cx="60" cy="9" r="2.5" fill="#8a2f27"/><path d="M60 6v18" stroke="#8a2f27"/>`,
  sunglasses:()=>`<rect x="45" y="30" width="13" height="9" rx="3" fill="#1d1b22"/><rect x="62" y="30" width="13" height="9" rx="3" fill="#1d1b22"/><path d="M58 33h4M45 32l-6-2M75 32l6-2" stroke="#1d1b22" stroke-width="2"/><path d="M48 32l4 0" stroke="#fff" stroke-width="1.5" opacity=".6"/>`,
 };
 function stuSVG(st){
   const v=st.v||{},has=x=>!st.faults.includes(x)||st.fixed.includes(x),f=st.sex==='f';
-  const fur=furOf(st.seat),skin=fur.c;
+  const fur=furOf(st.seat),skin=fur.c,paw=fur.w||skin;
   const top=has('top')?(has('tuck')?'shirt.tucked':'shirt.untucked'):(v.top||'tshirt');
   const bot=has('bottom')?(f&&!v.pants?'skirt':'trousers'):(v.bot||'jeans');
   const shoe=has('shoe')?'shoes':(v.shoe||'sandals');
   let g=`<svg viewBox="0 0 120 230" class="fig">`;
   // layer 1: the bare cat (head, arms, tail, legs, paws, feet)
-  g+=L('body.'+fur.n,`<path d="M86 196q30-10 22-60q-3-14 6-20" stroke="${skin}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="45" y="150" width="10" height="60" fill="${skin}"/><rect x="65" y="150" width="10" height="60" fill="${skin}"/><ellipse cx="46" cy="213" rx="15" ry="6" fill="${skin}" stroke="#c99a6b"/><ellipse cx="74" cy="213" rx="15" ry="6" fill="${skin}" stroke="#c99a6b"/><rect x="24" y="68" width="10" height="58" rx="5" fill="${skin}"/><rect x="86" y="68" width="10" height="58" rx="5" fill="${skin}"/><path d="M38 64h44v86H38z" fill="${skin}"/><circle cx="28" cy="128" r="6" fill="${skin}"/><circle cx="92" cy="128" r="6" fill="${skin}"/><rect x="54" y="52" width="12" height="12" fill="${skin}"/>`+catHead(60,36,21,fur,''));
+  g+=ART['body.'+fur.n]?artImg('body.'+fur.n,0,0,120,230)+headExtras(60,36,21,fur):`<path d="M86 196q30-10 22-60q-3-14 6-20" stroke="${skin}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="45" y="150" width="10" height="60" fill="${skin}"/><rect x="65" y="150" width="10" height="60" fill="${skin}"/><ellipse cx="46" cy="213" rx="15" ry="6" fill="${paw}" stroke="#c99a6b"/><ellipse cx="74" cy="213" rx="15" ry="6" fill="${paw}" stroke="#c99a6b"/><rect x="24" y="68" width="10" height="58" rx="5" fill="${skin}"/><rect x="86" y="68" width="10" height="58" rx="5" fill="${skin}"/><path d="M38 64h44v86H38z" fill="${skin}"/><circle cx="28" cy="128" r="6" fill="${paw}"/><circle cx="92" cy="128" r="6" fill="${paw}"/><rect x="54" y="52" width="12" height="12" fill="${skin}"/>`+catFace(60,36,21,fur,'');
   if(f)g+=L('bow',`<path d="M70 14l10-6v12zM70 14l-10-6v12z" fill="#e2577a"/><circle cx="70" cy="14" r="3" fill="#c23d61"/>`);
   g+=L(bot,PC[bot]());
   g+=L(shoe,PC[shoe]());
   g+=L(top,top==='tshirt'?PC.tshirt(v.tee):PC[top]());
+  if(has('acc')&&has('top'))g+=f?L('pin',PC.pin()):L('tie',PC.tie());
   if(has('id'))g+=L('idcard',PC.idcard());
   if(!has('head')){const h=v.hat||'cap';g+=L(h,PC[h]())}
   return g+'</svg>';
@@ -748,19 +792,20 @@ function logoSVG(cls){if(ART.logo)return`<img class="${cls}" src="${ART.logo}" a
 function doorNext(st){S.door.shift();if(!S.door.length&&S.prac==='door'){pracDone();return}if(!S.door.length){S.phase='hand';S.leftAt=S.left;say((S.abs.length?`ขั้นที่ 2 แจกข้อสอบ · ขาด ${S.abs.length} คน`:'ขั้นที่ 2 แจกข้อสอบ · มาครบ')+' · ลากไปที่แถว')}S.tool=null;render()}
 function applyTool(t){
   const st=S.door[0];if(!st||S.busy)return;
-  if(st.faults.includes(t)&&!st.fixed.includes(t)&&!(t==='tuck'&&st.faults.includes('top'))){st.fixed.push(t);const ln=pk(RX.fixed);setTimeout(()=>qBubble(ln,true),30);say(`“${ln}”`,'',`เลขที่ ${st.seat}`);if(0)say('');render();return}
-  if(S.limit)S.left-=3;alarm();const tee=t==='tuck'&&st.faults.includes('top');stamp(false,tee?why(st,'top')+'ยัดไม่ช่วย':t==='head'?'ไม่ได้ใส่':'ยัดแล้ว');
-  say(tee?`${why(st,'top')} ต้องไปเปลี่ยนนะ −3 วิ`:t==='head'?'ไม่ได้ใส่หมวกหรือแว่นนะครับ −3 วิ':'ยัดเรียบร้อยแล้วค่ะ −3 วิ','wait');
+  if(t==='acc'&&S.spare<=0){say('ของสำรองหมดแล้ว ส่งไปยืมเพื่อนนะ','wait');return}
+  if(st.faults.includes(t)&&!st.fixed.includes(t)&&!(t==='tuck'&&st.faults.includes('top'))){st.fixed.push(t);if(t==='acc')S.spare--;const ln=pk(RX.fixed);setTimeout(()=>qBubble(ln,true),30);say(`“${ln}”`,'',`เลขที่ ${st.seat}`);if(0)say('');render();return}
+  if(S.limit)S.left-=3;alarm();const tee=t==='tuck'&&st.faults.includes('top');stamp(false,tee?why(st,'top')+'ยัดไม่ช่วย':t==='head'?'ไม่ได้ใส่':t==='acc'?'มีแล้ว':'ยัดแล้ว');
+  say(tee?`${why(st,'top')} ต้องไปเปลี่ยนนะ −3 วิ`:t==='head'?'ไม่ได้ใส่หมวกหรือแว่นนะครับ −3 วิ':t==='acc'?(st.sex==='f'?'หนูติดเข็มกลัดแล้วค่ะ −3 วิ':'ผมผูกเนคไทแล้วครับ −3 วิ'):'ยัดเรียบร้อยแล้วค่ะ −3 วิ','wait');
 }
 const patMax=()=>Math.max(3.5,6-(S.doorN-S.door.length)*.2);
 function stamp(ok,why){const e=document.querySelector('.stu');if(!e)return;const r=e.getBoundingClientRect(),t=document.createElement('div');t.className='stamp '+(ok?'y':'n');t.innerHTML=(ok?'ถูก!':'พลาด!')+(why?`<small>${why}</small>`:'');t.style.left=r.left+r.width/2+'px';t.style.top=r.top+r.height/2+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),760)}
 function oops(){S.fails++;if(S.limit)S.rush=5;alarm()}
-function qBubble(t,front){S.qsay=front?null:{t,until:Date.now()+1700};const host=front?document.querySelector('.stu'):document.querySelector('.qline .qc');if(!host)return;host.querySelectorAll('.qb').forEach(x=>x.remove());const b=document.createElement('b');b.className='qb'+(front?' fr':'');b.textContent=t;host.appendChild(b)}
+function qBubble(t,front){S.qsay=front?null:{t,until:Date.now()+1700};const host=front?document.querySelector('.stu'):document.querySelector('.qline .qc');if(!host)return;host.querySelectorAll('.qb').forEach(x=>x.remove());const b=document.createElement('b');b.className='qb'+(front?' fr':'');b.textContent=t;host.appendChild(b);const hr=host.getBoundingClientRect();keepIn(b,hr.left+hr.width/2)}
 let AC=null;
 function siren(){if(!save.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='square';o.frequency.setValueAtTime(680,t);o.frequency.linearRampToValueAtTime(1050,t+.18);o.frequency.linearRampToValueAtTime(680,t+.36);o.frequency.linearRampToValueAtTime(1050,t+.54);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.03);g.gain.setValueAtTime(.06,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.62)}catch(e){}}
 function alarm(){const a=$('#alert');a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),460);siren()}
-const GRUMBLE={f:['หนูใส่ครบแล้วนะคะ!','ใส่ครบนะคะ ดูดีๆ สิ','เชิ้ตก็ยัด รองเท้าก็หุ้มส้น!','ดูดีๆ ก่อนนะคะ ใจบางแล้ว 😿','ห๊ะ ตรงไหนคะ งงในงง','อาจารย์ขาา หนูเป๊ะแล้วนะ','ไม่ไหวจะเคลียร์ค่ะ 😩'],m:['ผมใส่ครบแล้วครับ!','อาจารย์ครับ ผมเรียบร้อยแล้ว 😤','เชิ้ตก็ยัดแล้วนะครับ!','เดี๋ยวนะครับ ผมพลาดตรงไหน 🧐','ผมเรียบร้อยสุดในคิวแล้วนะ','อิหยังวะครับเนี่ย 😵','โอเคครับ…ต่อคิวใหม่ก็ได้ 🥲']};
-const PROTEST={top:['{x}ก็เข้าได้เหรอ!','{x}ผ่านด้วย? พรุ่งนี้ใส่บ้าง 👀','ใส่{x}ยังผ่าน ตึงมากกก'],bottom:['{x}ก็เข้าได้เหรอคะ!','{x}ผ่านด้วย? ไม่แฟร์อะ','งั้นหนูกลับไปเปลี่ยนทำไมเนี่ย 😤'],shoe:['อ้าว! {x}ยังเข้าได้เหรอ','{x}ก็ได้เหรอ งั้นพรุ่งนี้ใส่บ้าง 👀','{x}ผ่าน? ไม่แฟร์อะ'],head:['{x}ยังไม่ถอดเลย ผ่านเฉย!','ใส่{x}สอบได้ด้วย? เท่ไปอีก 😎','{x}ผ่าน? งั้นหนูใส่บ้าง'],id:['ไม่มีบัตรยังเข้าได้เลย!','บัตรไม่มีก็ผ่าน? ใจดีเกิ๊น','เอ๊ะ บัตรล่ะคะ? 🤨'],tuck:['เสื้อหลุดยังผ่านอีก!','ไม่ยัดเสื้อก็ได้เหรอ ขอบ้าง','เสื้อลอยๆ ก็ผ่านนี่นา 😶']};
+const GRUMBLE={f:['หนูใส่ครบแล้วนะคะ!','ใส่ครบนะคะ ดูดีๆ สิ','กระโปรงก็ใส่ เข็มกลัดก็มี!','ดูดีๆ ก่อนนะคะ ใจบางแล้ว 😿','ห๊ะ ตรงไหนคะ งงในงง','อาจารย์ขาา หนูเป๊ะแล้วนะ','ไม่ไหวจะเคลียร์ค่ะ 😩'],m:['ผมใส่ครบแล้วครับ!','อาจารย์ครับ ผมเรียบร้อยแล้ว 😤','เนคไทก็ผูกแล้วนะครับ!','เดี๋ยวนะครับ ผมพลาดตรงไหน 🧐','ผมเรียบร้อยสุดในคิวแล้วนะ','อิหยังวะครับเนี่ย 😵','โอเคครับ…ต่อคิวใหม่ก็ได้ 🥲']};
+const PROTEST={top:['{x}ก็เข้าได้เหรอ!','{x}ผ่านด้วย? พรุ่งนี้ใส่บ้าง 👀','ใส่{x}ยังผ่าน ตึงมากกก'],bottom:['{x}ก็เข้าได้เหรอคะ!','{x}ผ่านด้วย? ไม่แฟร์อะ','งั้นหนูกลับไปเปลี่ยนทำไมเนี่ย 😤'],shoe:['อ้าว! {x}ยังเข้าได้เหรอ','{x}ก็ได้เหรอ งั้นพรุ่งนี้ใส่บ้าง 👀','{x}ผ่าน? ไม่แฟร์อะ'],head:['{x}ยังไม่ถอดเลย ผ่านเฉย!','ใส่{x}สอบได้ด้วย? เท่ไปอีก 😎','{x}ผ่าน? งั้นหนูใส่บ้าง'],id:['ไม่มีบัตรยังเข้าได้เลย!','บัตรไม่มีก็ผ่าน? ใจดีเกิ๊น','เอ๊ะ บัตรล่ะคะ? 🤨'],acc:['{x}ก็ผ่านเหรอ!','{x}ยังเข้าได้ งั้นพรุ่งนี้ไม่ใส่บ้าง 👀','{x}ก็ได้? ใส่มาทำไมเนี่ย 😩'],tuck:['เสื้อหลุดยังผ่านอีก!','ไม่ยัดเสื้อก็ได้เหรอ ขอบ้าง','เสื้อลอยๆ ก็ผ่านนี่นา 😶']};
 function decide(ok){
   const st=S.door[0];if(!st||S.busy)return;
   const later=(walk)=>{S.busy=true;const e=document.querySelector('.stu');if(e)e.classList.add(walk);setTimeout(()=>{S.busy=false;if(S.phase==='door')doorNext(st)},750)};
@@ -771,11 +816,11 @@ function decide(ok){
     {const ln=pk(PROTEST[left[0]]).replace('{x}',why(st,left[0]));stamp(false,why(st,left[0]));oops();say(`${ln} ⏩`,'wait','คิวข้างหลัง');qBubble(ln);later('in');return}
   }
   if(!left.length){const gr=pk(GRUMBLE[st.sex]);stamp(false,'แต่งครบแล้ว');oops();say(gr+' ⏩','wait',`เลขที่ ${st.seat}`);qBubble(gr,true);later('out');return}
-  const easy=left.filter(x=>FIXABLE[x]&&!(x==='tuck'&&left.includes('top')));
+  const easy=left.filter(x=>FIXABLE[x]&&!(x==='tuck'&&left.includes('top'))&&!(x==='acc'&&S.spare<=0));
   stamp(true,why(st,hard[0]||left[0]));{const ln=pk(RX.sent);say(!hard.length&&easy.length?`“${ln}” · ${x2th(st,easy[0])}ให้เลยก็ได้ เร็วกว่า`:`“${ln}” · ${go(st,hard[0]||left[0])}`,'',`เลขที่ ${st.seat}`);qBubble(ln,true)}
   S.door.push({...st,faults:[],fixed:[],back:true});later('out');
 }
-const x2th=(st,x)=>x==='tuck'?'ยัดเสื้อ':(st.v&&st.v.hat==='sunglasses')?'ถอดแว่น':'ถอดหมวก';
+const x2th=(st,x)=>x==='acc'?(st.sex==='f'?'ติดเข็มกลัด':'ผูกเนคไท'):x==='tuck'?'ยัดเสื้อ':(st.v&&st.v.hat==='sunglasses')?'ถอดแว่น':'ถอดหมวก';
 const OOPS={'-ป':['ไม่มีกระดาษคำตอบ ฝนตรงไหนคะ'],'-อ':['ไม่มีสมุดคำตอบ เขียนตรงไหนครับ'],'+ป':['วิชานี้ไม่มีปรนัยนะคะ','กระดาษฝนเกินมาค่ะ พับนกได้ไหม 🕊️','ปรนัยมาจากไหนคะ งงในงง'],'+อ':['สมุดเกินมาครับ ไม่ต้องก็ได้','สมุดเพิ่มให้วาดรูปเหรอครับ 🎨','อัตนัยด้วยเหรอ ใจบางแล้ว 😿']};
 const WRONGQ=['นี่ข้อสอบ {a} ผมสอบ {b} ครับ','อาจารย์คะ นี่ {a} หนูสอบ {b} น้า','{a}? ผมไม่ได้ลงวิชานี้นะครับ 😳','{a} เหรอคะ หนูอ่าน {b} มาทั้งคืน 🥲'];
 function dealCol(c,items){
@@ -875,7 +920,14 @@ function wTap(n){
   {const ln=pk(RX.caught),nt=pk(RX.note);say(`📝 โพยเขียนว่า “${nt}”`,'','แฮ่!! +10');setTimeout(()=>seatBubble(o.b,ln),700)}render();setTimeout(()=>addPts(10,'c',o.b,'+10 จับได้!'),120);
 }
 const INNOCENT=['หนูไม่ได้ทำนะคะ!','ผมไม่ได้ทำอะไรเลยอาจารย์!','อาจารย์ใส่ร้ายผม! เมี้ยว','หนูแค่บิดขี้เกียจเองค่ะ','ผมแค่เกาหูครับ!','ดูดีๆ สิคะอาจารย์ 😿','ผมนั่งเฉยๆ นะครับ!','หนูแค่ยืดเส้นค่ะ ไม่ได้ทำไร 🙆','ผมคิดข้อ 3 อยู่ครับ อย่าเพิ่งตัดสิน','ใส่ร้ายกันชัดๆ 😾','หนูกำลังมีสมาธิเลยค่ะ ตกใจหมด','ผมแค่หาว ไม่ได้ส่งสัญญาณนะ','วิชานี้ลอกไปทำไมคะ ตอบเมี้ยวทุกข้ออยู่แล้ว'];
-function seatBubble(n,t){setTimeout(()=>{const e=document.querySelector(`.map.watch .seat[data-seat="${n}"]`);if(!e)return;const r=e.getBoundingClientRect(),b=document.createElement('b');b.className='qb sb';b.textContent=t;b.style.left=Math.min(innerWidth-120,Math.max(8,r.left+r.width/2-40))+'px';b.style.top=(r.top-8)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1600)},30)}
+/* keep a speech bubble fully on screen; the tail still points at the speaker (x = cx) */
+function keepIn(b,cx,seat){b.style.animation='none';if(b.offsetWidth>=innerWidth-30)b.classList.add('wr');
+  let r=b.getBoundingClientRect();
+  if(seat){b.style.left=Math.max(8,Math.min(innerWidth-8-r.width,cx-r.width/2))+'px';r=b.getBoundingClientRect();
+    if(r.top<4){b.style.top=(seat.bottom+8)+'px';b.style.transform='none';b.classList.add('dn');r=b.getBoundingClientRect()}}
+  else{let dx=0;if(r.right>innerWidth-8)dx=innerWidth-8-r.right;if(r.left+dx<8)dx=8-r.left;if(dx){b.style.translate=dx+'px 0';r=b.getBoundingClientRect()}}
+  b.style.setProperty('--tl',Math.max(12,Math.min(r.width-12,cx-r.left))+'px');b.style.setProperty('--tm','-7px');void b.offsetWidth;b.style.animation=''}
+function seatBubble(n,t){setTimeout(()=>{const e=document.querySelector(`.map.watch .seat[data-seat="${n}"]`);if(!e)return;const r=e.getBoundingClientRect(),b=document.createElement('b');b.className='qb sb';b.textContent=t;b.style.left='8px';b.style.top=(r.top-8)+'px';document.body.appendChild(b);keepIn(b,r.left+r.width/2,r);setTimeout(()=>b.remove(),1600)},30)}
 function wToilet(kind){
   const w=S.w;
   if(w.esc&&w.hand===w.esc&&kind!==w.htype){const n=w.esc,ln=w.htype==='pen'?'หนูขอปากกาค่ะ ไม่ได้ปวดฉี่!':'ผมจะไปห้องน้ำครับ ไม่ได้ขอปากกา!';alarm();addPts(-3,'x',n);say(`“${ln}” −3`,'wait',`เลขที่ ${n}`);seatBubble(n,ln);return}
@@ -950,7 +1002,7 @@ function seal(){
 function rulesOv(lbl){const f={seat:3,sex:'f',faults:[],fixed:[]},m={seat:8,sex:'m',faults:[],fixed:[]};
   const bad=['tshirt','tanktop','camisole','jeans','jeans.shorts','jeans.skirt','sandals','slides','cap','sunglasses'];
   ov(`<div class="rhead">${logoSVG('rlogo')}<div><small>มหาลัยแมวดำ</small><h2>แต่งกายเข้าห้องสอบ</h2></div></div>
-  <div class="pgood"><div class="ph">✓ เหมาะสม</div><div class="rul2"><span class="cf">${stuSVG(f)}</span><ul><li>👔 เชิ้ตเรียบ ยัดใน</li><li>👖 ขายาว / กระโปรง</li><li>👞 หุ้มส้น</li><li>🪪 บัตร</li></ul><span class="cm">${stuSVG(m)}</span></div></div>
+  <div class="pgood"><div class="ph">✓ เหมาะสม</div><div class="rul2"><span class="cf">${stuSVG(f)}<b class="rx">📌 เข็มกลัด</b></span><ul><li>👔 เชิ้ตเรียบ ยัดใน</li><li>👖 ขายาว / กระโปรง</li><li>👞 หุ้มส้น</li><li>🪪 บัตร</li></ul><span class="cm">${stuSVG(m)}<b class="rx">👔 เนคไท</b></span></div></div>
   <div class="pbad"><div class="ph">✗ ไม่เหมาะสม</div><div class="bgrid">${bad.map(k=>`<span>${pieceSVG(k)}<i>${LBL[k]}</i></span>`).join('')}</div></div>
   <p class="rtip">แก้ที่ประตูได้: ${TOOLS.map(t=>`<span class="rt">${t.svg}${t.n}</span>`).join('')}</p><div class="row"><button class="hot" id="begin">${lbl||'เปิดประตู 🚪'}</button></div>`)}
 function ov(html,lock){$('#card').innerHTML=html;$('#ov').hidden=false;ovAt=Date.now();ovLock=lock||450}
@@ -973,7 +1025,7 @@ function pracDone(){
 function retryPhase(){
   const ph=S.phase,bud={door:S.doorN*7+20,hand:S.nc*9+20,collect:S.total*5+40}[ph]||60;
   S.packed=false;S.rush=0;S.fails++;S.left=Math.max(S.leftAt||0,bud);S.busy=false;S.pick=null;
-  if(ph==='door'){S.door=JSON.parse(JSON.stringify(S.door0));S.pat=patMax()}
+  if(ph==='door'){S.door=JSON.parse(JSON.stringify(S.door0));S.spare=4;S.pat=patMax()}
   if(ph==='hand'){S.cols.clear();S.handed.clear();S.ck={};S.kit.clear();S.kitQ=null;S.combo=0;S.dealing=false}
   if(ph==='collect'){S.queue=JSON.parse(JSON.stringify(S.queue0));S.tray=[];S.piles={A:[],B:[]};S.sent=0;S.wait=1}
   $('#desk').scrollTop=0;$('#ov').hidden=true;S.running=true;say('เอาใหม่! ด่านนี้อีกรอบ ⏱ '+mmss(S.left));render();
@@ -1029,7 +1081,7 @@ setup();S.seats.forEach(n=>S.abs.includes(n)||S.handed.add(n));S.phase='collect'
 for(let k=0;k<7;k++)submit();
 S.piles.A=S.tray.splice(0,5).sort((a,b)=>a.seat-b.seat);S.clock=90;
 render();menu();
-window.__game={get S(){return S},stuSVG:st=>stuSVG(st)};
+window.__game={get S(){return S},stuSVG:st=>stuSVG(st),seatBubble:(n,t)=>seatBubble(n,t),qBubble:(t,f)=>qBubble(t,f),face:(n,m)=>catFace(20,23,15,furOf(n),m),teach:()=>catFace(20,17,11,TEACH,'teach')};
 requestAnimationFrame(loop);
 }
 </script>
