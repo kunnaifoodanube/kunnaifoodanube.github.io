@@ -457,6 +457,7 @@ Promise.race([Promise.all(Object.values(ART).map(u=>new Promise(r=>{const i=new 
  .then(()=>{artOK=true;document.querySelectorAll('.waitart').forEach(b=>{b.disabled=false;b.classList.remove('waitart');if(b.dataset.t)b.textContent=b.dataset.t})});
 const artImg=(k,x,y,w,h)=>`<image href="${ART[k]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
 const L=(k,svg)=>ART[k]?artImg(k,0,0,120,230):svg;
+const FIT=(k,[x,y,w,h],fb)=>{const b=window.CAT_ART_BOX&&CAT_ART_BOX[k];return ART[k]&&b?`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${b.join(' ')}" preserveAspectRatio="xMidYMin meet" overflow="visible">${artImg(k,0,0,120,230)}</svg>`:fb()}
 function catFace(cx,cy,r,f,mood){
   if(mood==='teach')return ART.teacher?artImg('teacher',cx-r*1.25,cy-r*1.45,r*2.5,r*2.5):suit(cx,cy,r)+catHead(cx,cy,r,f,'teach');
   const fk='face.'+f.n+(f.fold?'.fold':''),bk=ART[fk]?fk:ART['face.'+f.n]?'face.'+f.n:null;
@@ -751,10 +752,10 @@ const FIXABLE={head:1,tuck:1,acc:1};
    Correct: shirt (tucked/untucked), trousers, skirt, shoes. Wrong (from the dress-code poster): tshirt, tanktop, camisole,
    jeans, jeans.shorts, jeans.skirt, sandals, slides (open heel), cap, sunglasses. */
 const outfit=sex=>({top:sex==='f'?pick(['tshirt','camisole','tshirt']):pick(['tshirt','tanktop','tshirt']),
-  bot:sex==='f'?pick(['jeans','jeans.skirt','jeans.shorts','jeans.skirt']):pick(['jeans','jeans.shorts']),
-  shoe:pick(['sandals','slides']),hat:pick(['cap','sunglasses']),pants:sex==='f'&&rnd()<.3,tee:pick(['#e9784f','#6cb37a','#f2c14e','#8c7ae6'])});
+  bot:sex==='f'?'jeans.skirt':pick(['jeans','jeans.shorts']),
+  shoe:pick(['sandals','slides']),hat:pick(['cap','sunglasses']),tee:pick(['#e9784f','#6cb37a','#f2c14e','#8c7ae6'])});
 const LBL={tshirt:'เสื้อยืด',tanktop:'เสื้อกล้าม',camisole:'สายเดี่ยว',jeans:'ยีนส์','jeans.shorts':'ขาสั้น','jeans.skirt':'กระโปรงยีนส์',sandals:'รองเท้าแตะ',slides:'รองเท้าเปิดส้น',cap:'หมวก',sunglasses:'แว่นกันแดด'};
-const wrongOf=(st,x)=>{const v=st.v||{};return x==='top'?v.top||'tshirt':x==='bottom'?v.bot||'jeans':x==='shoe'?v.shoe||'sandals':x==='head'?v.hat||'cap':null};
+const wrongOf=(st,x)=>{const v=st.v||{};return x==='top'?v.top||'tshirt':x==='bottom'?v.bot||(st.sex==='f'?'jeans.skirt':'jeans'):x==='shoe'?v.shoe||'sandals':x==='head'?v.hat||'cap':null};
 const why=(st,x)=>x==='acc'?(st.sex==='f'?'ไม่มีเข็มกลัด':'ไม่มีเนคไท'):x==='tuck'?'เสื้อไม่ยัด':x==='id'?'ไม่มีบัตร':LBL[wrongOf(st,x)];
 const go=(st,x)=>({top:'กลับไปเปลี่ยนเสื้อ',bottom:st.sex==='f'?'กลับไปเปลี่ยนกระโปรง':'กลับไปเปลี่ยนกางเกง',shoe:'วิ่งไปเปลี่ยนรองเท้า',id:'ไปเอาบัตรมาก่อน',tuck:'ไปยัดเสื้อในห้องน้ำ',acc:st.sex==='f'?'ไปยืมเข็มกลัดเพื่อน':'ไปยืมเนคไทเพื่อน',head:'ถอดเก็บก่อนนะ'})[x];
 const PC={
@@ -781,7 +782,8 @@ function stuSVG(st,crop){
   const v=st.v||{},has=x=>!st.faults.includes(x)||st.fixed.includes(x),f=st.sex==='f';
   const fur=furOf(st.seat),skin=fur.c,paw=fur.w||skin;
   const top=has('top')?(has('tuck')?'shirt.tucked':'shirt.untucked'):(v.top||'tshirt');
-  const bot=has('bottom')?(f&&!v.pants?'skirt':'trousers'):(v.bot||'jeans');
+  /* she: pin + skirt, he: tie + trousers, always — never mixed */
+  const bot=has('bottom')?(f?'skirt':'trousers'):(v.bot||(f?'jeans.skirt':'jeans'));
   const shoe=has('shoe')?'shoes':(v.shoe||'sandals');
   let g=`<svg viewBox="${crop&&ART['body.'+fur.n]?'14 34 92 166':'0 0 120 230'}" class="fig">`;
   // layer 1: the bare cat (head, arms, tail, legs, paws, feet)
@@ -790,9 +792,10 @@ function stuSVG(st,crop){
   g+=L(bot,PC[bot]());
   g+=L(shoe,PC[shoe]());
   g+=L(top,top==='tshirt'?PC.tshirt(v.tee):PC[top]());
-  if(has('id'))g+=ART.idcard?`<g transform="translate(-1 8) scale(.9)" transform-origin="60 120">${L('idcard','')}</g>`:L('idcard',PC.idcard());
-  /* tie and pin drawn bigger than the art so they read at door size */
-  if(has('acc')&&has('top'))g+=f?(ART.pin?`<g transform="translate(70.6 118.9) scale(2.3) translate(-70.6 -118.9)">${L('pin','')}</g>`:L('pin',PC.pin())):(ART.tie?`<g transform="translate(59.5 109) scale(1.45) translate(-59.5 -109)">${L('tie','')}</g>`:L('tie',PC.tie()));
+  /* badge pieces are fitted into fixed spots on the shirt (game units), whatever size the art file draws them:
+     card on the left chest, tie under the collar, pin on the right chest — so they never cover each other */
+  if(has('id'))g+=FIT('idcard',[46.4,113.7,9.4,11.3],PC.idcard);
+  if(has('acc')&&has('top'))g+=f?FIT('pin',[64.2,115.2,7.5,7.5],PC.pin):FIT('tie',[55.3,108,9.4,24.8],PC.tie);
   if(!has('head')){const h=v.hat||'cap';g+=L(h,PC[h]())}
   return g+'</svg>';
 }
