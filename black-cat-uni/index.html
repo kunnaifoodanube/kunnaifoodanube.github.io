@@ -336,7 +336,8 @@ body.shake #app{animation:shake2 .45s}@keyframes shake2{10%,50%,90%{transform:tr
 .desk:has(.doorsc){overflow:hidden}
 .doorsc{height:100%;justify-content:flex-end;gap:8px}
 .doorsc .stu{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 24px 0}
-.doorsc .fig{flex:1 1 0;min-height:0;height:100%;width:auto;max-height:330px;aspect-ratio:120/230}
+.doorsc .fig{flex:1 1 0;min-height:0;height:100%;width:auto;max-height:560px;max-width:100%;aspect-ratio:120/230}.doorsc .fig[viewBox^="14 "]{aspect-ratio:92/166}
+.waitart{opacity:.55}
 .doorsc .nt{flex:none}
 .tool{flex:0 1 72px}@media(max-width:380px){.tool{min-height:60px;font-size:11px}}
 @media(max-width:360px){header{gap:6px}.room{font-size:15px}.prog{font-size:12px}.chip{padding:4px 8px;font-size:13px;min-height:34px}.clk{font-size:15px}}
@@ -450,6 +451,10 @@ function makeLook(){const co=pick(COATS);
 /* ART: swap any drawing for an image. Keys and canvas sizes are listed in art/README-art.md.
    window.CAT_ART can be set by art/art-map.js (made by art/prep_art.py) before this script. */
 const ART=Object.assign({},window.CAT_ART||{});
+/* load and decode every art file before play, so no layer appears before the cat under it */
+let artOK=!Object.keys(ART).length;const artKeep=[];
+Promise.race([Promise.all(Object.values(ART).map(u=>new Promise(r=>{const i=new Image();artKeep.push(i);i.onload=()=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(r);i.onerror=r;i.src=u}))),new Promise(r=>setTimeout(r,12000))])
+ .then(()=>{artOK=true;document.querySelectorAll('.waitart').forEach(b=>{b.disabled=false;b.classList.remove('waitart');if(b.dataset.t)b.textContent=b.dataset.t})});
 const artImg=(k,x,y,w,h)=>`<image href="${ART[k]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
 const L=(k,svg)=>ART[k]?artImg(k,0,0,120,230):svg;
 function catFace(cx,cy,r,f,mood){
@@ -620,7 +625,7 @@ function render(bad){
   if(S.phase==='door'){
     $('#tray').innerHTML=TOOLS.map(t=>`<button class="tool${S.tool===t.k?' on':''}" data-tool="${t.k}">${t.svg}<span>${t.n}${t.k==='acc'?' ×'+S.spare:''}</span></button>`).join('')+'<button class="tool rbtn" id="rulesbtn"><b>📋</b><span>ระเบียบ</span></button>';
     const st=S.door[0];
-    $('#desk').innerHTML=st?`<div class="doorsc"><div class="stu" data-seat="${st.seat}">${stuSVG(st)}<div class="nt">${st.back?'กลับมาแล้ว · ':''}เลขที่ ${st.seat}</div></div><div class="qline">${S.door.slice(1,5).map((q,i)=>`<span class="qc" style="--d:${i}"><svg viewBox="0 0 40 40">${catFace(20,24,15,furOf(q.seat),'')}</svg>${i===0&&S.qsay&&S.qsay.until>Date.now()?`<b class="qb">${esc(S.qsay.t)}</b>`:''}</span>`).join('')}${S.door.length>5?`<span class="qmore">+${S.door.length-5}</span>`:''}</div><div class="dec"><button class="okin" id="okin">🚪 ให้เข้าห้อง</button><button class="hot" id="sendout">↩ ไปแก้ก่อน</button></div><div class="pat"><i id="patb" style="width:${S.pat/patMax()*100}%"></i></div></div>`:'';
+    $('#desk').innerHTML=st?`<div class="doorsc"><div class="stu" data-seat="${st.seat}">${stuSVG(st,1)}<div class="nt">${st.back?'กลับมาแล้ว · ':''}เลขที่ ${st.seat}</div></div><div class="qline">${S.door.slice(1,5).map((q,i)=>`<span class="qc" style="--d:${i}"><svg viewBox="0 0 40 40">${catFace(20,24,15,furOf(q.seat),'')}</svg>${i===0&&S.qsay&&S.qsay.until>Date.now()?`<b class="qb">${esc(S.qsay.t)}</b>`:''}</span>`).join('')}${S.door.length>5?`<span class="qmore">+${S.door.length-5}</span>`:''}</div><div class="dec"><button class="okin" id="okin">🚪 ให้เข้าห้อง</button><button class="hot" id="sendout">↩ ไปแก้ก่อน</button></div><div class="pat"><i id="patb" style="width:${S.pat/patMax()*100}%"></i></div></div>`:'';
     {const qb=document.querySelector('.qline .qb');if(qb){const hr=qb.parentNode.getBoundingClientRect();keepIn(qb,hr.left+hr.width/2)}}
     hud();renderStrip();return;
   }
@@ -772,21 +777,22 @@ const PC={
  cap:()=>`<path d="M40 24q20-28 40 0z" fill="#B5473C"/><path d="M76 22h18q2 5-5 6H74z" fill="#8a2f27"/><circle cx="60" cy="9" r="2.5" fill="#8a2f27"/><path d="M60 6v18" stroke="#8a2f27"/>`,
  sunglasses:()=>`<rect x="45" y="30" width="13" height="9" rx="3" fill="#1d1b22"/><rect x="62" y="30" width="13" height="9" rx="3" fill="#1d1b22"/><path d="M58 33h4M45 32l-6-2M75 32l6-2" stroke="#1d1b22" stroke-width="2"/><path d="M48 32l4 0" stroke="#fff" stroke-width="1.5" opacity=".6"/>`,
 };
-function stuSVG(st){
+function stuSVG(st,crop){
   const v=st.v||{},has=x=>!st.faults.includes(x)||st.fixed.includes(x),f=st.sex==='f';
   const fur=furOf(st.seat),skin=fur.c,paw=fur.w||skin;
   const top=has('top')?(has('tuck')?'shirt.tucked':'shirt.untucked'):(v.top||'tshirt');
   const bot=has('bottom')?(f&&!v.pants?'skirt':'trousers'):(v.bot||'jeans');
   const shoe=has('shoe')?'shoes':(v.shoe||'sandals');
-  let g=`<svg viewBox="0 0 120 230" class="fig">`;
+  let g=`<svg viewBox="${crop&&ART['body.'+fur.n]?'14 34 92 166':'0 0 120 230'}" class="fig">`;
   // layer 1: the bare cat (head, arms, tail, legs, paws, feet)
   g+=ART['body.'+fur.n]?artImg('body.'+fur.n,0,0,120,230)+headArt(fur):`<path d="M86 196q30-10 22-60q-3-14 6-20" stroke="${skin}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="45" y="150" width="10" height="60" fill="${skin}"/><rect x="65" y="150" width="10" height="60" fill="${skin}"/><ellipse cx="46" cy="213" rx="15" ry="6" fill="${paw}" stroke="#c99a6b"/><ellipse cx="74" cy="213" rx="15" ry="6" fill="${paw}" stroke="#c99a6b"/><rect x="24" y="68" width="10" height="58" rx="5" fill="${skin}"/><rect x="86" y="68" width="10" height="58" rx="5" fill="${skin}"/><path d="M38 64h44v86H38z" fill="${skin}"/><circle cx="28" cy="128" r="6" fill="${paw}"/><circle cx="92" cy="128" r="6" fill="${paw}"/><rect x="54" y="52" width="12" height="12" fill="${skin}"/>`+catFace(60,36,21,fur,'');
   if(f)g+=L('bow',`<path d="M70 14l10-6v12zM70 14l-10-6v12z" fill="#e2577a"/><circle cx="70" cy="14" r="3" fill="#c23d61"/>`);
   g+=L(bot,PC[bot]());
   g+=L(shoe,PC[shoe]());
   g+=L(top,top==='tshirt'?PC.tshirt(v.tee):PC[top]());
-  if(has('acc')&&has('top'))g+=f?L('pin',PC.pin()):L('tie',PC.tie());
-  if(has('id'))g+=L('idcard',PC.idcard());
+  if(has('id'))g+=ART.idcard?`<g transform="translate(-1 8) scale(.9)" transform-origin="60 120">${L('idcard','')}</g>`:L('idcard',PC.idcard());
+  /* tie and pin drawn bigger than the art so they read at door size */
+  if(has('acc')&&has('top'))g+=f?(ART.pin?`<g transform="translate(70.6 118.9) scale(2.3) translate(-70.6 -118.9)">${L('pin','')}</g>`:L('pin',PC.pin())):(ART.tie?`<g transform="translate(59.5 109) scale(1.45) translate(-59.5 -109)">${L('tie','')}</g>`:L('tie',PC.tie()));
   if(!has('head')){const h=v.hat||'cap';g+=L(h,PC[h]())}
   return g+'</svg>';
 }
@@ -1040,8 +1046,8 @@ function retryPhase(){
 function menu(){
   const tg=(k,t,d)=>`<button class="lvbtn" data-tg="${k}" aria-pressed="${save[k]}"><b>${save[k]?'☑':'☐'} ${t}</b>${d}</button>`;
   ov(`${ART.logo?logoSVG('logoimg'):`<div class="logo">${logoSVG('mlogo')}<svg class="mteach" viewBox="0 0 80 80">${catFace(40,32,22,TEACH,'teach')}</svg></div><h2 class="brand">Blackcat Uni</h2>`}<p class="brand2">มหาลัยแมวดำ</p>
-  <button class="hot bigbtn" id="go">▶ เล่นครบทั้งห้อง</button>
-  <p class="stgh">ฝึกเฉพาะด่าน</p><div class="stg">${STAGES.map(x=>`<button data-pr="${x.k}"><b>${x.i}</b>${x.n}</button>`).join('')}</div>
+  <button class="hot bigbtn${artOK?'':' waitart'}" id="go" data-t="▶ เล่นครบทั้งห้อง"${artOK?'':' disabled'}>${artOK?'▶ เล่นครบทั้งห้อง':'กำลังโหลดภาพ…'}</button>
+  <p class="stgh">ฝึกเฉพาะด่าน</p><div class="stg">${STAGES.map(x=>`<button data-pr="${x.k}"${artOK?'':' class="waitart" disabled'}><b>${x.i}</b>${x.n}</button>`).join('')}</div>
   <details class="opts"><summary>⚙️ ตั้งค่า</summary>${tg('timed','จับเวลา','')}${tg('sound','เสียง','')}${tg('two','2 วิชาสลับแถว','')}${tg('absent','มีคนขาดสอบ','')}</details>
   ${save.rooms?`<p style="font-size:13px;margin-top:8px;text-align:center">${save.rooms} ห้อง · ★ ${save.stars}</p>`:''}`);
 }
