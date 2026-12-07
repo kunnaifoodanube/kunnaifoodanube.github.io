@@ -547,7 +547,7 @@ function setup(){
      tray:[],piles:{A:[],B:[]},fails:0,coverOk:false,limit:save.timed?Math.round(queue.length*4.5+nc*4+60+Math.min(16,queue.length)*6):0,door:[],doorN:0,spare:4,rush:0,pat:6,tool:null,left:0,wait:1,clock:30,running:false,packed:false,msg:{t:'ขั้นที่ 1 เปิดประตู ตรวจเครื่องแบบ',k:''},sel:null,kit:new Set(),cols:new Set(),ck:{},combo:0,dirty:true};
   S.left=S.limit;
   S.door=shuffle(queue).slice(0,Math.min(16,queue.length)).map(q=>{const sex=rnd()<.5?'f':'m',f=[];
-    if(rnd()<.72){const pool=['top','bottom','shoe','id','head','head','tuck','tuck','acc','acc'];const n=rnd()<.7?1:2;while(f.length<n){const x=pick(pool);if(!f.includes(x)&&!(['tuck','acc'].includes(x)&&f.includes('top'))&&!(x==='top'&&(f.includes('tuck')||f.includes('acc'))))f.push(x)}}
+    if(rnd()<.72){const pool=['top','bottom','shoe','head','head','tuck','tuck','acc','acc'];const n=rnd()<.7?1:2;while(f.length<n){const x=pick(pool);if(!f.includes(x)&&!(['tuck','acc'].includes(x)&&f.includes('top'))&&!(x==='top'&&(f.includes('tuck')||f.includes('acc'))))f.push(x)}}
     return{seat:q.seat,name:q.name,sex,faults:f,fixed:[],v:outfit(sex)}});
   S.doorN=S.door.length;S.door0=JSON.parse(JSON.stringify(S.door));S.queue0=JSON.parse(JSON.stringify(S.queue));S.leftAt=S.limit;S.el=0;
 }
@@ -756,7 +756,7 @@ const outfit=sex=>({top:sex==='f'?pick(['tshirt','camisole','tshirt']):pick(['ts
   shoe:pick(['sandals','slides']),hat:pick(['cap','sunglasses']),tee:pick(['#e9784f','#6cb37a','#f2c14e','#8c7ae6'])});
 const LBL={tshirt:'เสื้อยืด',tanktop:'เสื้อกล้าม',camisole:'สายเดี่ยว',jeans:'ยีนส์','jeans.shorts':'ขาสั้น','jeans.skirt':'กระโปรงยีนส์',sandals:'รองเท้าแตะ',slides:'รองเท้าเปิดส้น',cap:'หมวก',sunglasses:'แว่นกันแดด'};
 const wrongOf=(st,x)=>{const v=st.v||{};return x==='top'?v.top||'tshirt':x==='bottom'?v.bot||(st.sex==='f'?'jeans.skirt':'jeans'):x==='shoe'?v.shoe||'sandals':x==='head'?v.hat||'cap':null};
-const why=(st,x)=>x==='acc'?(st.sex==='f'?'ไม่มีเข็มกลัด':'ไม่มีเนคไท'):x==='tuck'?'เสื้อไม่ยัด':x==='id'?'ไม่มีบัตร':LBL[wrongOf(st,x)];
+const why=(st,x)=>x==='acc'?(st.sex==='f'?'ไม่มีเข็มกลัด':'ไม่มีเนคไท'):x==='tuck'?'เสื้อไม่ยัด':LBL[wrongOf(st,x)];
 const go=(st,x)=>({top:'กลับไปเปลี่ยนเสื้อ',bottom:st.sex==='f'?'กลับไปเปลี่ยนกระโปรง':'กลับไปเปลี่ยนกางเกง',shoe:'วิ่งไปเปลี่ยนรองเท้า',id:'ไปเอาบัตรมาก่อน',tuck:'ไปยัดเสื้อในห้องน้ำ',acc:st.sex==='f'?'ไปยืมเข็มกลัดเพื่อน':'ไปยืมเนคไทเพื่อน',head:'ถอดเก็บก่อนนะ'})[x];
 const PC={
  skirt:()=>`<path d="M40 126h40l9 66H31z" fill="#1b1b1b"/><path d="M60 128v62" stroke="#333"/>`,
@@ -794,7 +794,6 @@ function stuSVG(st,crop){
   g+=L(top,top==='tshirt'?PC.tshirt(v.tee):PC[top]());
   /* badge pieces are fitted into fixed spots on the shirt (game units), whatever size the art file draws them:
      card on the left chest, tie under the collar, pin on the right chest — so they never cover each other */
-  if(has('id'))g+=FIT('idcard',[46.4,113.7,9.4,11.3],PC.idcard);
   if(has('acc')&&has('top'))g+=f?FIT('pin',[64.2,115.2,7.5,7.5],PC.pin):FIT('tie',[55.3,108,9.4,24.8],PC.tie);
   if(!has('head')){const h=v.hat||'cap';g+=L(h,PC[h]())}
   return g+'</svg>';
@@ -1018,7 +1017,7 @@ function seal(){
 function rulesOv(lbl){const f={seat:3,sex:'f',faults:[],fixed:[]},m={seat:8,sex:'m',faults:[],fixed:[]};
   const bad=['tshirt','tanktop','camisole','jeans','jeans.shorts','jeans.skirt','sandals','slides','cap','sunglasses'];
   ov(`<div class="rhead">${logoSVG('rlogo')}<div><small>มหาลัยแมวดำ</small><h2>แต่งกายเข้าห้องสอบ</h2></div></div>
-  <div class="pgood"><div class="ph">✓ เหมาะสม</div><div class="rul2"><span class="cf">${stuSVG(f)}<b class="rx">📌 เข็มกลัด</b></span><ul><li>👔 เชิ้ตเรียบ ยัดใน</li><li>👖 ขายาว / กระโปรง</li><li>👞 หุ้มส้น</li><li>🪪 บัตร</li></ul><span class="cm">${stuSVG(m)}<b class="rx">👔 เนคไท</b></span></div></div>
+  <div class="pgood"><div class="ph">✓ เหมาะสม</div><div class="rul2"><span class="cf">${stuSVG(f)}<b class="rx">📌 เข็มกลัด</b></span><ul><li>👔 เชิ้ตเรียบ ยัดใน</li><li>👖 ขายาว / กระโปรง</li><li>👞 หุ้มส้น</li></ul><span class="cm">${stuSVG(m)}<b class="rx">👔 เนคไท</b></span></div></div>
   <div class="pbad"><div class="ph">✗ ไม่เหมาะสม</div><div class="bgrid">${bad.map(k=>`<span>${pieceSVG(k)}<i>${LBL[k]}</i></span>`).join('')}</div></div>
   <p class="rtip">แก้ที่ประตูได้: ${TOOLS.map(t=>`<span class="rt">${t.svg}${t.n}</span>`).join('')}</p><div class="row"><button class="hot" id="begin">${lbl||'เปิดประตู 🚪'}</button></div>`)}
 function ov(html,lock){$('#card').innerHTML=html;$('#ov').hidden=false;ovAt=Date.now();ovLock=lock||450}
