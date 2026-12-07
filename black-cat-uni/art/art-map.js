@@ -1,4 +1,6 @@
 window.CAT_ART={
+ "fx.slash": "art/out/fx.slash.webp",
+ "fx.teacherx": "art/out/fx.teacherx.webp",
  "acc.bandaid": "art/out/acc.bandaid.webp",
  "acc.blush": "art/out/acc.blush.webp",
  "acc.clip": "art/out/acc.clip.webp",
