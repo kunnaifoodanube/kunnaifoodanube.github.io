@@ -185,7 +185,7 @@ footer[hidden]{display:none}
 .mcol.on{background:rgba(255,255,255,.3);border-radius:6px}
 .mcol.open .kit .pi{opacity:.35;border-style:dashed}.mcol.open .kit .pi.in{opacity:1;border-style:solid;animation:pop .25s}
 .mcol.shake{animation:shk .3s}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.map.watch{gap:6px}.map.watch .mcol{gap:6px}.map.watch .seat{font-size:0;height:var(--sh,48px);border-radius:10px}
+.map.watch{gap:4px}.map.watch .mcol{gap:4px}.map.watch .seat{font-size:0;height:var(--sh,48px);border-radius:10px}
 .map.watch .seat.hand{font-size:calc(var(--sh,48px)*.55)!important;animation:wave .6s infinite alternate}@keyframes wave{to{transform:rotate(8deg) scale(1.06)}}
 .fpop{position:fixed;z-index:59;pointer-events:none;transform:translate(-50%,0);font:700 22px Mitr,sans-serif;color:#fff;text-shadow:0 2px 0 #1d1b22,0 0 6px #1d1b22;animation:fpop 1.1s ease-out forwards;white-space:nowrap}.fpop.ok{color:#9ff0b8}.fpop.miss{color:#ffb3a8}
 @keyframes fpop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-10px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
@@ -196,7 +196,7 @@ footer[hidden]{display:none}
 .map.watch .seat.esc{outline:4px solid var(--yel);background:#fff3c4}
 .pts{width:100%;max-width:300px;margin:6px auto;border-collapse:collapse;font-size:14px}.pts td{padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.08)}.pts td:last-child{text-align:right;font-weight:700;font-family:Mitr,sans-serif}
 .how{font-size:15px;line-height:1.5;margin:8px 0}.wres{font:700 54px Mitr,sans-serif;text-align:center}.wres span{font-size:20px;font-weight:400}
-.map.watch .seat .ch{width:min(92%,calc(var(--sh,48px)*.95));height:92%;margin-top:-8%;position:relative;z-index:1}
+.map.watch .seat .ch{width:min(100%,calc(var(--sh,48px)*1.02));height:100%;margin-top:-6%;position:relative;z-index:1}
 .map.watch .seat.poof .ch{animation:poof .9s}@keyframes poof{0%{transform:scale(1)}20%{transform:scale(1.7) rotate(-12deg)}40%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1)}}
 .scratch{position:fixed;inset:0;z-index:58;pointer-events:none}
 .scratch.fx{animation:none}
@@ -879,9 +879,9 @@ const present=()=>[...S.handed].filter(n=>n!==(S.w.out&&S.w.out.n)&&n!==S.w.back
 function addPts(v,k,n,label){const w=S.w;w.pts=Math.max(0,w.pts+v);w.log[k]++;if(n)popAt(n,label||((v>0?'+':'−')+Math.abs(v)),v>0?'ok':'miss');else popEl($('#wc'),(v>0?'+':'−')+Math.abs(v),v>0?'ok':'miss')}
 function popEl(e,t,cls){if(!e)return;const r=e.getBoundingClientRect(),d=document.createElement('div');d.className='fpop '+(cls||'');d.textContent=t;d.style.left=r.left+r.width/2+'px';d.style.top=r.top+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 function watchMap(){
-  const w=S.w,dk=$('#desk'),sh=Math.max(32,Math.min(96,Math.floor(((dk?dk.clientHeight:500)-(TR()?24:60)-S.sets.length*19-12)/(TR()?S.nc:S.nr))-6));
+  const w=S.w,dk=$('#desk'),sh=Math.max(32,Math.min(96,Math.floor(((dk?dk.clientHeight:500)-(TR()?24:40)-S.sets.length*19-12)/(TR()?S.nc:S.nr))-4));
   return `<div class="roomw${TR()?' tr':''}"><div class="front">${board()}</div><div class="map watch" style="--sh:${sh}px;grid-template-columns:repeat(${S.nc},minmax(0,1fr))">${S.rows.map(c=>`<div class="mcol">${[...Array(S.nr)].map((_,i)=>{const n=(c-1)*S.nr+i+1,x=S.abs.includes(n),gone=(w.out&&w.out.n===n)||w.back===n;
-    const poof=w.poof&&w.poof.includes(n);return `<span class="seat${x?' x':gone?' empty':' in'}${w.hand===n?' hand'+(w.htype==='pen'?' pen':''):''}${w.esc===n?' esc':''}${w.mark===n?' mark':''}${poof?' poof':''}" data-seat="${n}">${w.hand===n?(w.htype==='pen'?'✏️':'✋'):!x&&!gone?`<svg viewBox="2 2 36 36" class="ch">${catFace(20,24,13,furOf(n),poof?'poof':'')}</svg>`:''}</span>`}).join('')}</div>`).join('')}</div></div>`;
+    const poof=w.poof&&w.poof.includes(n);return `<span class="seat${x?' x':gone?' empty':' in'}${w.hand===n?' hand'+(w.htype==='pen'?' pen':''):''}${w.esc===n?' esc':''}${w.mark===n?' mark':''}${poof?' poof':''}" data-seat="${n}">${w.hand===n?(w.htype==='pen'?'✏️':'✋'):!x&&!gone?`<svg viewBox="${ART['face.'+furOf(n).n]?'6.6 7.4 26.4 27.2':'2 2 36 36'}" overflow="visible" class="ch">${catFace(20,24,13,furOf(n),poof?'poof':'')}</svg>`:''}</span>`}).join('')}</div>`).join('')}</div></div>`;
 }
 function popAt(n,t,cls){const e=document.querySelector(`.map.watch .seat[data-seat="${n}"]`);if(!e)return;const r=e.getBoundingClientRect(),d=document.createElement('div');d.className='fpop '+(cls||'');d.textContent=t;d.style.left=r.left+r.width/2+'px';d.style.top=r.top+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 function throwNote(){
